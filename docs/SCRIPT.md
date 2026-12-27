@@ -37,6 +37,9 @@ il MUD. Un errore nello script compare nell'output, ma non lo ferma.
 | `nebbie.command('parola', (argomenti) => …)` | Un comando tuo: se scrivi `parola …` nella riga di comando, non va al MUD e lo gestisce lo script. |
 | `nebbie.state` | Lo stato all'ultimo prompt. |
 | `nebbie.after(ms, fn)` / `nebbie.every(ms, fn)` / `nebbie.cancel(id)` | Attesa e ripetizione. Ripetere ogni meno di 250 ms non è permesso. |
+| `nebbie.var('nome')` / `nebbie.var('nome', valore)` | Legge o cambia una variabile del personaggio (Automazioni → Variabili…). Cambiarla la salva, come `setnome valore`. *(fork)* |
+| `nebbie.vars` | Tutte le variabili del personaggio collegato, `{ nome: valore }`. *(fork)* |
+| `nebbie.haClasse('MK')` | `true` se la variabile `classe` (es. `CL/MK`) contiene quella classe. *(fork)* |
 
 **Stato** (`nebbie.state` e l'argomento di `onPrompt`):
 - `nome`: il tuo personaggio (dal prompt);
@@ -55,6 +58,7 @@ il MUD. Un errore nello script compare nell'output, ma non lo ferma.
 | `aTerra` | `{ causa }`: `bash`, `disarm`, `finger` o `ancora` (stand non riuscito) |
 | `incantesimoFinito` | `{ nome, avviso }` (`avviso` = sta per finire, "vacilla") |
 | `messaggio` | `{ da, gruppo, testo }`: "ti dice" o "dice al gruppo" |
+| `variabile` | `{ nome, valore }`: è cambiata una variabile del personaggio (`nome` vuoto = cambiate tutte, es. cambio personaggio) *(fork)* |
 
 ## Esempi
 

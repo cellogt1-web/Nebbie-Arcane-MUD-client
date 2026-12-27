@@ -4,8 +4,8 @@
  * CSP dell'app. Tutto quello che lo script manda al MUD passa dal client, che lo scrive
  * nell'output col nome dello script (niente di nascosto) e ne limita la quantità.
  *
- * Messaggi client → worker: `line`, `prompt`, `event`, `command`.
- * Messaggi worker → client: `send`, `echo`, `error`, `commands`, `ready`.
+ * Messaggi client → worker: `line`, `prompt`, `event`, `command`, `vars` (fork).
+ * Messaggi worker → client: `send`, `echo`, `error`, `commands`, `ready`, `setvar` (fork).
  */
 export const BOOTSTRAP = String.raw`
 'use strict';
@@ -15,6 +15,7 @@ const __prompts = [];
 const __events = {};
 const __commands = {};
 let __state = {};
+let __vars = {};
 const __fail = (where, e) =>
   __post({ t: 'error', text: where + ': ' + (e && e.stack ? String(e.stack).split('\n')[0] : String(e)) });
 const __call = (where, fn, ...args) => {
@@ -57,6 +58,29 @@ const nebbie = Object.freeze({
     __commands[w] = fn;
     __post({ t: 'commands', words: Object.keys(__commands) });
   },
+  /**
+   * Variabili del personaggio (fork cellogt1-web): var('slash') legge, var('impugnata', 'spada')
+   * scrive (e salva). Una variabile che non esiste vale undefined.
+   */
+  var(name, value) {
+    const n = String(name).trim().toLowerCase();
+    if (arguments.length < 2) return __vars[n];
+    const v = String(value == null ? '' : value).trim();
+    if (n in __vars) __vars = Object.freeze({ ...__vars, [n]: v || 'nessuna' });
+    __post({ t: 'setvar', name: n, value: v });
+    return __vars[n];
+  },
+  /** La classe c è tra quelle della variabile classe (es. "CL/MK"), come haClasse del DadoMud. */
+  haClasse(c) {
+    const want = String(c).trim().toLowerCase();
+    return String(__vars.classe || '')
+      .split('/')
+      .some((x) => x.trim().toLowerCase() === want);
+  },
+  /** Tutte le variabili (nome → valore). */
+  get vars() {
+    return __vars;
+  },
   /** Stato dall'ultimo prompt: nome, hp, hpMax, mp, mpMax, mv, mvMax, oro, stanza, tank… */
   get state() {
     return __state;
@@ -83,6 +107,8 @@ self.onmessage = (ev) => {
   } else if (m.t === 'state') {
     // stato attuale senza un prompt (all'avvio e prima di un comando tuo)
     __state = Object.freeze(m.state);
+  } else if (m.t === 'vars') {
+    __vars = Object.freeze({ ...m.vars });
   } else if (m.t === 'event') {
     for (const fn of __events[m.name] || []) __call('on ' + m.name, fn, m.data);
   } else if (m.t === 'command') {

@@ -60,6 +60,7 @@ import type { ConnState, ServerEvent, Span, WireLine } from './types';
 import { emptyVitals, updateVitals, type Vitals } from './vitals';
 import { cleanName, IdentifyReader } from '../nebbie/relics/reliquiario';
 import { RelicStore } from '../nebbie/relics/store';
+import { hasClass, NESSUNA, substitute, VarsStore } from '../nebbie/vars/vars';
 
 /** Stato mostrato dall'interfaccia. Nell'app è un oggetto `$state` di Svelte. */
 
@@ -203,6 +204,8 @@ export class Session {
   private lastListing: PathEntry[] = [];
   /** Alias e trigger dell'utente. */
   private readonly automation = new AutomationEngine();
+  /** Fork cellogt1-web: variabili del personaggio (`{nome}`, `set<nome>`, `var`, `#var`). */
+  readonly vars = new VarsStore();
   /** Automatismi (SPECIFICA 5.4): incantesimi da mantenere e regole sullo stato. */
   readonly keep: KeepActive;
   readonly rules: RulesEngine;
@@ -319,7 +322,18 @@ export class Session {
       error: (nome, text) => this.error(`[Script ${nome}] ${text}`),
       now: () => Date.now(),
       state: () => this.scriptState(),
+      vars: () => this.vars.all(),
+      setVar: (nome, variabile, valore) => {
+        if (!this.vars.set(variabile, valore))
+          this.error(`[Script ${nome}] la variabile "${variabile}" non esiste.`);
+      },
     });
+    // Variabili: gli script hanno sempre i valori aggiornati, e un evento quando ne cambia una.
+    this.vars.onChange = (nome, valore) => {
+      this.scripts.varsChanged(this.vars.all());
+      if (nome) this.scripts.event('variabile', { nome, valore });
+    };
+    this.vars.onError = (t) => this.error(`[Variabili] ${t}`);
     this.scripts.onChange = () => (this.state.scriptAttivi = this.scripts.runningIds);
     // Statistiche di sessione.
     const syncStats = () => (this.state.stats = this.stats.snapshot);
@@ -614,6 +628,7 @@ export class Session {
   setProfile(profile: Profile): void {
     this.promptRe = compilePromptRegex(profile.promptRegex);
     this.profile = profile;
+    void this.vars.useProfile(profile.id);
     this.scoreMax = {};
     this.state.vitals = emptyVitals();
     this.state.promptName = undefined;
@@ -792,7 +807,9 @@ export class Session {
     for (const c of parseInput(raw)) if (!this.builtin(c)) cmds.push(c);
     if (!cmds.length) return;
     const expanded = this.expandAll(cmds);
-    this.autoInFlight += expanded.length;
+    if (!expanded.length) return;
+    // i `#var` non vanno al MUD: niente prompt di risposta da aspettare
+    this.autoInFlight += expanded.filter((c) => !/^#var\b/i.test(c.trim())).length;
     this.autoSentAt = Date.now();
     void this.sendLabelled(label, expanded);
   }
@@ -1256,6 +1273,7 @@ export class Session {
     const text = raw.trim();
     const word = /^(\S+)(?:\s+(.*))?$/.exec(text);
     if (word && this.scripts.command(word[1], word[2] ?? '')) return true;
+    if (word && this.varCommand(word[1].toLowerCase(), word[2]?.trim() ?? '')) return true;
     if (word && word[1].toLowerCase() === 'script') {
       this.scriptCommand(word[2] ?? '');
       return true;
@@ -1811,11 +1829,12 @@ export class Session {
   }
 
   private async sendLabelled(label: string, commands: string[]): Promise<void> {
-    if (this.state.conn !== 'connected' || this.state.password) return;
+    if (this.state.conn !== 'connected' || this.state.password || !commands.length) return;
     this.pending = null;
     const echo = this.output.push('echo', [], `${label} → ${commands.join('; ')}`);
     this.markStand(echo, commands);
     for (const text of commands) {
+      if (this.hashVar(text)) continue;
       try {
         await this.backend.send(text);
       } catch (e) {
@@ -1882,6 +1901,11 @@ export class Session {
       const typed = parseInput(raw);
       commands = this.expandAll(typed);
       this.history.add(raw);
+      // una variabile inesistente: l'errore è già scritto, non parte niente
+      if (!commands.length && typed.some((c) => c !== '')) {
+        this.showEcho(raw);
+        return;
+      }
       // Se un alias ha cambiato qualcosa, l'eco mostra cosa parte davvero.
       const changed = commands.join('\n') !== typed.join('\n');
       this.showEcho(changed ? `${raw} → ${commands.join('; ')}` : raw);
@@ -1901,6 +1925,7 @@ export class Session {
   /** Manda i comandi scritti dall'utente (già espansi). */
   private async sendTyped(commands: string[]): Promise<void> {
     for (const text of commands) {
+      if (!this.state.password && this.hashVar(text)) continue;
       try {
         await this.backend.send(text);
       } catch (e) {
@@ -1929,10 +1954,68 @@ export class Session {
    */
   private expandAll(commands: string[]): string[] {
     const pg = this.state.promptName ?? this.profile?.nome ?? '';
-    return commands
+    const out = commands
       .flatMap((c) => this.automation.expand(c) ?? [c])
       .map((c) => this.expand(c))
       .map((c) => c.replace(/\{pg\}/gi, pg));
+    // fork: variabili del personaggio; se ne manca una non parte niente (niente "wield {slsh}")
+    const mancanti = new Set<string>();
+    const done = out.map((c) => {
+      const r = substitute(c, (n) => this.vars.get(n));
+      r.mancanti.forEach((m) => mancanti.add(m));
+      return r.text;
+    });
+    if (mancanti.size) {
+      this.error(
+        `[Variabili] non esiste: ${[...mancanti].map((m) => `{${m}}`).join(', ')}. ` +
+          'Comando non mandato (elenco con: var).',
+      );
+      return [];
+    }
+    return done;
+  }
+
+  /**
+   * Fork: `var` (elenco), `set<nome> [valore]` (imposta o mostra). Restituisce true se era uno
+   * di questi. `set` da solo e `set qualcosa` (comandi del MUD) passano.
+   */
+  private varCommand(word: string, args: string): boolean {
+    const say = (t: string) => this.system(`[Variabili] ${t}`);
+    if (word === 'var') {
+      if (args) return false;
+      const pg = this.profile?.nome ?? 'nessun personaggio';
+      const lines = this.vars.defs.map((d) => {
+        const v = this.vars.get(d.nome) ?? NESSUNA;
+        return `  ${d.categoria.padEnd(12)} ${d.nome.padEnd(12)} ${v}${this.vars.isSet(d.nome) ? '' : ' (predefinito)'}`;
+      });
+      say(`di ${pg} (set<nome> valore per cambiarle, finestra Automazioni → Variabili…):`);
+      for (const l of lines) this.system(l);
+      return true;
+    }
+    if (!word.startsWith('set') || word.length <= 3) return false;
+    const d = this.vars.def(word.slice(3));
+    if (!d) return false;
+    if (!args) {
+      say(`${d.nome} = ${this.vars.get(d.nome)}${this.vars.isSet(d.nome) ? '' : ' (predefinito)'}`);
+      return true;
+    }
+    this.vars.set(d.nome, args);
+    say(`${d.nome} = ${this.vars.get(d.nome)} (salvata)`);
+    return true;
+  }
+
+  /** Fork: `#var nome valore` dentro una lista di comandi. true se lo era (e non va al MUD). */
+  private hashVar(text: string): boolean {
+    const m = /^#var\s+(\S+)(?:\s+(.*))?$/i.exec(text.trim());
+    if (!m) return /^#var\s*$/i.test(text.trim());
+    if (!this.vars.set(m[1], m[2] ?? ''))
+      this.error(`[Variabili] #var: la variabile "${m[1]}" non esiste.`);
+    return true;
+  }
+
+  /** Fork: la classe del personaggio collegato (variabile `classe`). */
+  haClasse(c: string): boolean {
+    return hasClass(this.vars.get('classe'), c);
   }
 
   /** Abbreviazioni degli incantesimi, se attive nel profilo. */

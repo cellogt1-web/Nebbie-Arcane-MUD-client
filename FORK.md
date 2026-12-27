@@ -39,3 +39,30 @@ File nuovi: `src/ui/commands/` (`CommandsPanel.svelte`, `commandsHost.ts`,
 `src/ui/SettingsDialog.svelte`, `src/ui/dock/panels.ts`, `src/ui/dock/DockLayout.svelte`,
 `src/App.svelte` (la striscia in fondo è avvolta in un contenitore che viene spostato nel
 pannello: i componenti originali non cambiano).
+
+### Variabili del personaggio
+
+Come le variabili di `config` nel DadoMud: valori per personaggio (armi, zaino, hold…) da usare
+nei comandi. Nessun interruttore: se non le usi non cambiano niente (i comandi senza `{…}`
+passano come prima; `{pg}` resta del client originale).
+
+- Elenco uguale per tutti i personaggi in `variabili.json` (nome, categoria, predefinito,
+  descrizione); valori per personaggio in `variabili_<profilo>.json`. Di partenza: classe;
+  slash, blunt, pierce, cause, tiro, impugnata; holdchange; zaino; bevanda; cut, dig. Tutte
+  "nessuna".
+- Nei comandi di alias, trigger e pulsanti `{slash}` diventa il valore. Se la variabile non
+  esiste il comando non parte e l'output lo dice.
+- Riga di comando: `var` (elenco), `setslash` (mostra), `setslash spada` (imposta e salva).
+  `set` e `set qualcosa` con lo spazio vanno al MUD come prima (es. `set pwp all`).
+- Dentro un comando: `#var impugnata {slash}` cambia la variabile senza mandare niente al MUD.
+- Script: `nebbie.var()`, `nebbie.vars`, `nebbie.haClasse()`, evento `variabile`
+  (docs/SCRIPT.md).
+- Finestra Automazioni → "Variabili…": a sinistra l'elenco (nuova, rinomina, categoria,
+  elimina con avviso se è usata), a destra i valori del personaggio scelto. Rinominando, i valori
+  di tutti i personaggi seguono; alias/trigger/pulsanti che usano il nome vecchio vengono
+  elencati da correggere a mano.
+
+File nuovi: `src/nebbie/vars/` (`vars.ts` + test), `src/ui/vars/VarsEditor.svelte`,
+`src/core/scripts/vars-worker.test.ts`. Agganci: `src/core/session.ts` (sostituzione,
+`set…`/`var`/`#var`), `src/core/scripts/scripts.ts` e `bootstrap.ts` (API script),
+`src/ui/AutomationEditor.svelte` (pulsante), `src/App.svelte` (caricamento e finestra).

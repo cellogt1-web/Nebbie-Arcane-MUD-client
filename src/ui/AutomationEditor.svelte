@@ -25,6 +25,7 @@
     onclose,
     onspells,
     onscripts,
+    onvars,
   }: {
     file: AutomationFile;
     profiles: Profile[];
@@ -35,6 +36,8 @@
     onspells?: () => void;
     /** Apre gli script utente. */
     onscripts?: () => void;
+    /** Apre le variabili del personaggio (fork). */
+    onvars?: () => void;
   } = $props();
 
   // svelte-ignore state_referenced_locally
@@ -166,6 +169,7 @@
     <h2>Automazioni: alias e trigger</h2>
     {#if onspells}<button onclick={onspells}>Abbreviazioni incantesimi…</button>{/if}
     {#if onscripts}<button onclick={onscripts}>Script…</button>{/if}
+    {#if onvars}<button onclick={onvars}>Variabili…</button>{/if}
     <button class="close" onclick={onclose} aria-label="Chiudi">✕</button>
   </header>
 

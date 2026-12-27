@@ -1085,3 +1085,46 @@ describe('Reliquiario nella sessione (2026-11-17)', () => {
     );
   });
 });
+
+describe('Session: variabili del personaggio (fork)', () => {
+  it('set<nome>, {nome} nei comandi, #var in un alias, var non va al MUD', async () => {
+    const { session, sent, shown } = await connected();
+    await session.sendInput('setslash spada');
+    await session.sendInput('setimpugnata mazza');
+    expect(sent).toEqual([]);
+    expect(shown().at(-1)).toContain('impugnata = mazza (salvata)');
+    const f = emptyAutomation();
+    f.alias.push({
+      ...newAlias(f.gruppi[0].id),
+      pattern: 'cslash',
+      azione: 'rem {impugnata};wield {slash};#var impugnata {slash}',
+    });
+    session.setAutomation(f, undefined);
+    await session.sendInput('cslash');
+    expect(sent).toEqual(['rem mazza', 'wield spada']);
+    expect(session.vars.get('impugnata')).toBe('spada');
+    // di nuovo: ora toglie la spada
+    await session.sendInput('cslash');
+    expect(sent.slice(2)).toEqual(['rem spada', 'wield spada']);
+    await session.sendInput('var');
+    expect(sent).toHaveLength(4);
+    expect(shown().some((l) => l.includes('slash') && l.includes('spada'))).toBe(true);
+  });
+
+  it('variabile inesistente: non parte niente', async () => {
+    const { session, sent, shown } = await connected();
+    await session.sendInput('wield {slsh};look');
+    expect(sent).toEqual([]);
+    expect(shown().some((l) => l.includes('non esiste: {slsh}'))).toBe(true);
+  });
+
+  it('set del MUD e setX non definite passano al MUD; classe come haClasse', async () => {
+    const { session, sent } = await connected();
+    await session.sendInput('set pwp all');
+    await session.sendInput('setqualcosa');
+    expect(sent).toEqual(['set pwp all', 'setqualcosa']);
+    await session.sendInput('setclasse CL/MK');
+    expect(session.haClasse('MK')).toBe(true);
+    expect(session.haClasse('WA')).toBe(false);
+  });
+});

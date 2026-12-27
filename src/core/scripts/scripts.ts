@@ -57,6 +57,10 @@ export interface ScriptHostDeps {
   state?(): Record<string, unknown>;
   error(script: string, text: string): void;
   now(): number;
+  /** Fork cellogt1-web: variabili del personaggio collegato (nome → valore). */
+  vars?(): Record<string, string>;
+  /** Fork: uno script imposta una variabile (`nebbie.var(nome, valore)`). */
+  setVar?(script: string, nome: string, valore: string): void;
 }
 
 /** Oltre tanti comandi in così poco tempo lo script viene fermato (evita di inondare il MUD). */
@@ -104,6 +108,7 @@ export class ScriptHost {
     worker.onerror = (ev) => this.deps.error(script.nome, ev.message ?? 'errore');
     this.running.set(script.id, r);
     if (this.deps.state) worker.postMessage({ t: 'state', state: this.deps.state() });
+    if (this.deps.vars) worker.postMessage({ t: 'vars', vars: this.deps.vars() });
     this.onChange?.();
   }
 
@@ -131,6 +136,11 @@ export class ScriptHost {
 
   event(name: string, data: unknown): void {
     this.broadcast({ t: 'event', name, data });
+  }
+
+  /** Fork: i valori delle variabili sono cambiati (o è cambiato personaggio). */
+  varsChanged(vars: Record<string, string>): void {
+    this.broadcast({ t: 'vars', vars });
   }
 
   /** Un comando scritto dall'utente: se è di uno script lo gestisce lui (e non va al MUD). */
@@ -165,6 +175,8 @@ export class ScriptHost {
         return;
       }
       this.deps.send(nome, m.cmds.map(String).join(';'));
+    } else if (m.t === 'setvar') {
+      this.deps.setVar?.(nome, String(m.name), String(m.value ?? ''));
     } else if (m.t === 'echo') this.deps.echo(nome, String(m.text));
     else if (m.t === 'error') this.deps.error(nome, String(m.text));
     else if (m.t === 'commands' && Array.isArray(m.words)) {

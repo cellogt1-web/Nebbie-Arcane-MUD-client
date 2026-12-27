@@ -55,6 +55,8 @@
   import { containerNames } from './nebbie/relics/reliquiario';
   import SpellsEditor from './ui/SpellsEditor.svelte';
   import ScriptsEditor from './ui/ScriptsEditor.svelte';
+  import VarsEditor from './ui/vars/VarsEditor.svelte';
+  import { placeholders, type VarDef } from './nebbie/vars/vars';
   import { parseScripts } from './core/scripts/scripts';
   import { parseSpellFile, serializeSpellFile } from './nebbie/spells/abbreviations';
   import { parseTargetFile, serializeTargetFile } from './nebbie/spells/autoTarget';
@@ -86,6 +88,30 @@
   let spellsOpen = $state(false);
   /** Script utente (si apre dalla finestra Automazioni). */
   let scriptsOpen = $state(false);
+  /** Variabili del personaggio (fork: si apre dalla finestra Automazioni). */
+  let varsOpen = $state(false);
+  session.vars.setIo({ read: readData, write: writeData });
+
+  /** Dove compare {nome} in alias, trigger e pulsanti (per avvisare prima di rinominare o eliminare). */
+  function varUsage(nome: string): string[] {
+    const out: string[] = [];
+    const has = (t: string) => placeholders(t).includes(nome);
+    for (const a of automation.alias) if (has(a.azione)) out.push(`alias "${a.nome || a.pattern}"`);
+    for (const t of automation.trigger)
+      if (has(t.comando)) out.push(`trigger "${t.nome || t.pattern}"`);
+    for (const b of buttonsFile.pulsanti) if (has(b.comando)) out.push(`pulsante "${b.etichetta}"`);
+    return out;
+  }
+
+  async function saveVars(defs: VarDef[], valori: Record<string, Record<string, string>>) {
+    try {
+      await session.vars.saveDefs(defs);
+      for (const [pid, v] of Object.entries(valori)) await session.vars.saveValues(pid, v);
+      session.system('Variabili salvate.');
+    } catch (e) {
+      session.error(`Variabili non salvate: ${errorMessage(e)}`);
+    }
+  }
   const alerter = new Alerter(() => settings);
   session.onAlert = (tipo, testo) => alerter.alert(tipo, testo);
 
@@ -266,6 +292,7 @@
     settings = await loadSettings();
     applySettings(settings);
     void session.relics.setFolder(settings.reliquiario);
+    await session.vars.loadDefs();
     try {
       session.setScripts(parseScripts(await readData('script')));
       session.onScriptsChanged = (f) =>
@@ -461,6 +488,7 @@
       settingsOpen ||
       spellsOpen ||
       scriptsOpen ||
+      varsOpen ||
       relicImportOpen;
     // Scorciatoie dei pulsanti (F1-F12, ⌥1-⌥0): valgono anche mentre si scrive.
     const shortcut = modal ? null : shortcutOf(e);
@@ -569,6 +597,21 @@
   />
 {/if}
 
+{#if varsOpen}
+  <VarsEditor
+    defs={session.vars.defs}
+    profiles={profilesFile.profili}
+    activeProfileId={selectedId}
+    loadValues={(pid) => session.vars.loadValues(pid)}
+    usage={varUsage}
+    onsave={(d, v) => {
+      void saveVars(d, v);
+      varsOpen = false;
+    }}
+    onclose={() => (varsOpen = false)}
+  />
+{/if}
+
 {#if spellsOpen}
   <SpellsEditor
     table={session.spells}
@@ -674,6 +717,7 @@
   <AutomationEditor
     onspells={() => (spellsOpen = true)}
     onscripts={() => (scriptsOpen = true)}
+    onvars={() => (varsOpen = true)}
     file={automation}
     profiles={profilesFile.profili}
     activeProfileId={selectedId}
