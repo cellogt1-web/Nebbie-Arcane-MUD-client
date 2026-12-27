@@ -89,6 +89,10 @@
         <input type="range" min="70" max="160" step="5" bind:value={draft.scala} />
         <span class="val">{draft.scala}%</span></label
       >
+      <label class="inline"
+        ><input type="checkbox" bind:checked={draft.comandiPannello} /> Barre e riga di input nel pannello
+        "Comandi" sotto l'Output (largo come l'Output)</label
+      >
     </section>
     <section>
       <h3>Avvisi</h3>

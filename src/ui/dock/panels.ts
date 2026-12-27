@@ -10,6 +10,7 @@ import PathsPanel from '../panels/PathsPanel.svelte';
 import RelicsPanel from '../panels/RelicsPanel.svelte';
 import RoomPanel from '../panels/RoomPanel.svelte';
 import StatsPanel from '../panels/StatsPanel.svelte';
+import CommandsPanel from '../commands/CommandsPanel.svelte';
 
 /**
  * Pannelli disponibili. Ogni pannello è un componente Svelte che riceve le stesse props
@@ -21,6 +22,8 @@ export interface PanelDef {
   title: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   component: Component<any>;
+  /** Non compare nel menu Pannelli: lo apre e lo chiude il client (fork: pannello Comandi). */
+  fisso?: boolean;
 }
 
 export const PANELS: PanelDef[] = [
@@ -34,6 +37,8 @@ export const PANELS: PanelDef[] = [
   { id: 'equipaggiamento', title: 'Equipaggiamento', component: GearPanel },
   { id: 'automatismi', title: 'Automatismi', component: AutomationsPanel },
   { id: 'reliquiario', title: 'Reliquiario', component: RelicsPanel },
+  // fork cellogt1-web: si apre e si chiude con l'interruttore nelle Impostazioni
+  { id: 'comandi', title: 'Comandi', component: CommandsPanel, fisso: true },
 ];
 
 export function panelDef(id: string): PanelDef | undefined {

@@ -19,4 +19,10 @@ describe('impostazioni', () => {
     expect(s.avvisi.tell).toEqual({ suono: false, notifica: true });
     expect(s.avvisi.gruppo).toEqual(defaultSettings().avvisi.gruppo);
   });
+
+  it('pannello Comandi (fork): spento di partenza, acceso solo con true', () => {
+    expect(defaultSettings().comandiPannello).toBe(false);
+    expect(parseSettings(JSON.stringify({ comandiPannello: true })).comandiPannello).toBe(true);
+    expect(parseSettings(JSON.stringify({ comandiPannello: 'sì' })).comandiPannello).toBe(false);
+  });
 });

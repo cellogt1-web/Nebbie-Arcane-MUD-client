@@ -14,6 +14,7 @@
   import { defaultLayout, openPanel, panelDef, PANELS } from './panels';
   import { SveltePanel } from './sveltePanel';
   import { FitActions } from './fitHeight';
+  import { COMMANDS_ID, ensureCommands, removeCommands } from '../commands/commandsLayout';
 
   /**
    * Area a pannelli agganciabili (dockview): si trascinano le schede per affiancare,
@@ -26,6 +27,7 @@
     layouts = $bindable(),
     openIds = $bindable(),
     onoutput,
+    comandi = false,
   }: {
     session: Session;
     sessionState: SessionState;
@@ -33,12 +35,32 @@
     openIds: string[];
     /** Riceve il pannello Output montato (per PagSu/PagGiù dalla riga di comando). */
     onoutput?: (output: { page(dir: 1 | -1): void } | null) => void;
+    /** Fork cellogt1-web: pannello "Comandi" sotto l'Output (interruttore nelle Impostazioni). */
+    comandi?: boolean;
   } = $props();
 
   let host: HTMLDivElement;
   let api: DockviewApi | undefined;
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
-  let ready = false;
+  let ready = $state(false);
+  /** Mentre si carica o si ricostruisce un layout i pannelli spariscono e ricompaiono. */
+  let applying = false;
+
+  /** Fork: apre o chiude il pannello Comandi secondo l'interruttore. */
+  function syncCommands(): void {
+    if (!api) return;
+    if (!comandi) {
+      removeCommands(api);
+      return;
+    }
+    if (api.getPanel(COMMANDS_ID)) return;
+    ensureCommands(api);
+  }
+
+  $effect(() => {
+    void comandi;
+    if (ready) syncCommands();
+  });
 
   function refreshOpen(): void {
     openIds = api ? api.panels.map((p) => p.id) : [];
@@ -46,6 +68,7 @@
 
   function apply(json: unknown): void {
     if (!api) return;
+    applying = true;
     try {
       if (json) api.fromJSON(json as SerializedDockview);
       else defaultLayout(api);
@@ -53,6 +76,8 @@
       session.error(`Layout non valido, uso quello predefinito: ${errorMessage(e)}`);
       defaultLayout(api);
     }
+    applying = false;
+    syncCommands();
     refreshOpen();
   }
 
@@ -87,6 +112,10 @@
         refreshOpen();
         scheduleSave();
       }),
+      // fork: con l'interruttore acceso il pannello Comandi non si chiude (c'è la riga di input)
+      api.onDidRemovePanel((p) => {
+        if (p.id === COMMANDS_ID && comandi && !applying) setTimeout(syncCommands, 0);
+      }),
     ];
     let cancelled = false;
     (async () => {
@@ -111,7 +140,7 @@
   // ----- comandi usati dal menu dei layout -----
 
   export function togglePanel(id: string): void {
-    if (!api) return;
+    if (!api || id === COMMANDS_ID) return;
     const panel = api.getPanel(id);
     if (panel) panel.api.close();
     else openPanel(api, id);
@@ -120,7 +149,10 @@
 
   export function resetLayout(): void {
     if (!api) return;
+    applying = true;
     defaultLayout(api);
+    applying = false;
+    syncCommands();
     refreshOpen();
     scheduleSave();
   }
@@ -153,7 +185,10 @@
     scheduleSave();
   }
 
-  export const allPanels = PANELS.map((p) => ({ id: p.id, title: p.title }));
+  export const allPanels = PANELS.filter((p) => !p.fisso).map((p) => ({
+    id: p.id,
+    title: p.title,
+  }));
 </script>
 
 <div class="dock" bind:this={host}></div>

@@ -45,6 +45,7 @@
   import InputLine from './ui/InputLine.svelte';
   import SequenceStrip from './ui/SequenceStrip.svelte';
   import DockLayout from './ui/dock/DockLayout.svelte';
+  import { onCommandsHost } from './ui/commands/commandsHost';
   import LayoutMenu from './ui/dock/LayoutMenu.svelte';
   import MapZoneDialog from './ui/MapZoneDialog.svelte';
   import GearContainersDialog from './ui/GearContainersDialog.svelte';
@@ -126,6 +127,32 @@
     }
   }
   let dock: DockLayout | undefined = $state();
+
+  /**
+   * Fork cellogt1-web: la striscia in fondo (pulsanti, barre, sequenze, input) va nel pannello
+   * "Comandi" quando l'interruttore è acceso e il pannello c'è; altrimenti resta in fondo.
+   */
+  let bottomSlot: HTMLDivElement;
+  let bottomStrip: HTMLDivElement;
+  let commandsHostEl: HTMLElement | null = null;
+  function placeBottomStrip(): void {
+    if (!bottomStrip || !bottomSlot) return;
+    const target = settings.comandiPannello && commandsHostEl ? commandsHostEl : bottomSlot;
+    if (bottomStrip.parentElement === target) return;
+    const hadFocus = bottomStrip.contains(document.activeElement);
+    target.appendChild(bottomStrip);
+    if (hadFocus) inputLine?.focus();
+  }
+  onMount(() =>
+    onCommandsHost((h) => {
+      commandsHostEl = h;
+      placeBottomStrip();
+    }),
+  );
+  $effect(() => {
+    void settings.comandiPannello;
+    placeBottomStrip();
+  });
   let layouts = $state<LayoutsFile>(emptyLayouts());
   let openIds = $state<string[]>([]);
   let output: { page(dir: 1 | -1): void } | null = null;
@@ -491,11 +518,20 @@
     {session}
     {sessionState}
     onoutput={(o) => (output = o)}
+    comandi={settings.comandiPannello}
   />
-  <ButtonBar buttons={visibleButtons} onpress={pressButton} onedit={() => (buttonsOpen = true)} />
-  <Bars vitals={sessionState.vitals} oro={sessionState.oro} />
-  <SequenceStrip {session} {sessionState} />
-  <InputLine bind:this={inputLine} {session} {sessionState} onpage={(d) => output?.page(d)} />
+  <div class="bottom-slot" bind:this={bottomSlot}>
+    <div class="bottom-strip" bind:this={bottomStrip}>
+      <ButtonBar
+        buttons={visibleButtons}
+        onpress={pressButton}
+        onedit={() => (buttonsOpen = true)}
+      />
+      <Bars vitals={sessionState.vitals} oro={sessionState.oro} />
+      <SequenceStrip {session} {sessionState} />
+      <InputLine bind:this={inputLine} {session} {sessionState} onpage={(d) => output?.page(d)} />
+    </div>
+  </div>
 </main>
 
 {#if buttonsOpen}
@@ -670,7 +706,11 @@
   main {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto auto auto auto;
+    grid-template-rows: auto auto 1fr auto;
     height: 100%;
+  }
+  .bottom-slot,
+  .bottom-strip {
+    min-width: 0;
   }
 </style>

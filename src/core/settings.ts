@@ -30,6 +30,11 @@ export interface Settings {
   sogliaHp: number;
   /** Cartella del Reliquiario (identi.js); vuota = spento. */
   reliquiario: string;
+  /**
+   * Fork cellogt1-web: barre, pulsanti e riga di input nel pannello "Comandi" sotto l'Output
+   * invece che in fondo a tutta larghezza. Spento = come l'originale.
+   */
+  comandiPannello: boolean;
 }
 
 export const ALERT_LABELS: Record<AlertKind, string> = {
@@ -65,6 +70,7 @@ export function defaultSettings(): Settings {
     },
     sogliaHp: 30,
     reliquiario: '',
+    comandiPannello: false,
   };
 }
 
@@ -100,6 +106,7 @@ export function parseSettings(json: string | null): Settings {
     avvisi,
     sogliaHp: clamp(d.sogliaHp, 5, 90, def.sogliaHp),
     reliquiario: typeof d.reliquiario === 'string' ? d.reliquiario.trim() : '',
+    comandiPannello: d.comandiPannello === true,
   };
 }
 
