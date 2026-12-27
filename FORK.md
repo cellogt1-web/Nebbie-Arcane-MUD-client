@@ -30,7 +30,8 @@ Nessun interruttore: è una correzione. Da proporre all'autore.
 Interruttore: Impostazioni → Aspetto → "Barre e riga di input nel pannello Comandi sotto
 l'Output". Acceso, pulsanti, barre HP/MP/MV, sequenze e riga di input passano dalla striscia in
 fondo (a tutta larghezza) a un pannello agganciato sotto l'Output: largo come l'Output, con le
-colonne laterali che si affiancano al blocco Output + Comandi. L'altezza segue il contenuto. Il
+colonne laterali che si affiancano al blocco Output + Comandi. L'altezza segue il contenuto e ci
+torna all'avvio e quando cambia la finestra (si può allargare a mano trascinando il bordo). Il
 pannello non si chiude (riapparirebbe: c'è la riga di input) e non compare nel menu Pannelli.
 
 File nuovi: `src/ui/commands/` (`CommandsPanel.svelte`, `commandsHost.ts`,

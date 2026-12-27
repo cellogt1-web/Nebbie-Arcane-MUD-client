@@ -1,4 +1,5 @@
 import type { DockviewApi } from 'dockview';
+import { fitGroup } from '../dock/fitHeight';
 
 /**
  * Posizione del pannello "Comandi" (fork cellogt1-web): sotto l'Output, nella stessa colonna,
@@ -21,6 +22,21 @@ export function ensureCommands(api: DockviewApi): void {
     // altezza su misura del contenuto, tenuta aggiornata (la "A" nell'intestazione del gruppo)
     params: { adatta: true },
   });
+}
+
+/**
+ * Rimette il pannello Comandi all'altezza del suo contenuto. Serve all'avvio (il layout salvato
+ * ricorda l'altezza vecchia) e quando cambia la finestra: l'adattamento automatico della "A"
+ * scatta solo quando cambia il contenuto. Due tentativi: subito dopo il disegno e poco più tardi,
+ * quando caratteri e barre hanno preso la loro misura.
+ */
+export function fitCommandsSoon(api: DockviewApi): void {
+  const fit = () => {
+    const group = api.getPanel(COMMANDS_ID)?.group;
+    if (group) fitGroup(group);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(fit));
+  setTimeout(fit, 400);
 }
 
 /** Chiude il pannello Comandi se c'è. */

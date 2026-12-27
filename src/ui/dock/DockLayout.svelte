@@ -14,7 +14,12 @@
   import { defaultLayout, openPanel, panelDef, PANELS } from './panels';
   import { SveltePanel } from './sveltePanel';
   import { FitActions } from './fitHeight';
-  import { COMMANDS_ID, ensureCommands, removeCommands } from '../commands/commandsLayout';
+  import {
+    COMMANDS_ID,
+    ensureCommands,
+    fitCommandsSoon,
+    removeCommands,
+  } from '../commands/commandsLayout';
 
   /**
    * Area a pannelli agganciabili (dockview): si trascinano le schede per affiancare,
@@ -53,8 +58,8 @@
       removeCommands(api);
       return;
     }
-    if (api.getPanel(COMMANDS_ID)) return;
     ensureCommands(api);
+    fitCommandsSoon(api);
   }
 
   $effect(() => {
@@ -113,6 +118,14 @@
         scheduleSave();
       }),
       // fork: con l'interruttore acceso il pannello Comandi non si chiude (c'è la riga di input)
+      // fork: cambia la finestra, il pannello Comandi torna all'altezza del contenuto
+      (() => {
+        const onResize = () => {
+          if (comandi && api) fitCommandsSoon(api);
+        };
+        window.addEventListener('resize', onResize);
+        return { dispose: () => window.removeEventListener('resize', onResize) };
+      })(),
       api.onDidRemovePanel((p) => {
         if (p.id === COMMANDS_ID && comandi && !applying) setTimeout(syncCommands, 0);
       }),
