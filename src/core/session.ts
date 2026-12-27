@@ -1737,6 +1737,12 @@ export class Session {
       if (this.autoLogin?.active) this.runLogin(this.autoLogin.onText(part.text));
       else if (!this.autoLogin) this.loginHint(part.text);
       if (wire.partial && i === parts.length - 1) {
+        // Riga parziale (finisce col GA, come l'ultima riga di un prompt su due righe): se un
+        // trigger la nasconde sparisce subito, senza aspettare il seguito a cui riunirla.
+        if (this.automation.hides(part.text)) {
+          this.output.remove(line);
+          return;
+        }
         this.pending = { spans: part.spans, line };
       } else {
         this.completer.learn(part.text);
