@@ -94,6 +94,14 @@ export class AutomationEngine {
   }
 
   /** Controlla una riga del MUD con i trigger. */
+  /** Un trigger attivo con "Nascondi la riga" riconosce il testo (non manda comandi). */
+  hides(text: string): boolean {
+    return this.triggers.some(({ t, re }) => {
+      re.lastIndex = 0;
+      return t.nascondi && re.test(text);
+    });
+  }
+
   matchLine(text: string): LineResult {
     const result: LineResult = { fires: [], nascondi: false, spenti: [] };
     const now = this.now();
