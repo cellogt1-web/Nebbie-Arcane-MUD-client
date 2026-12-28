@@ -333,6 +333,8 @@
     applySettings(settings);
     void session.relics.setFolder(settings.reliquiario);
     await session.vars.loadDefs();
+    // fork: se la pagina è stata ricaricata, il collegamento di prima è rimasto aperto: chiudilo
+    void tauriBackend.disconnect().catch(() => {});
     try {
       keysFile = parseKeys(await readData(KEYS_NAME));
     } catch (e) {
@@ -543,6 +545,11 @@
     if (bind) {
       e.preventDefault();
       void session.sendFromKey(keyLabel(bind.tasto), bind.comando);
+      return;
+    }
+    // fork: F5 / Ctrl+R ricaricherebbero la pagina lasciando aperto il collegamento al MUD
+    if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'r')) {
+      e.preventDefault();
       return;
     }
     // Scorciatoie dei pulsanti (F1-F12, ⌥1-⌥0): valgono anche mentre si scrive.

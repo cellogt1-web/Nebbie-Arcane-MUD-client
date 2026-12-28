@@ -109,3 +109,10 @@ con `cslash` o `setslash spada` andava al MUD.
 File nuovi: `src/nebbie/keys/` (+ test), `src/ui/keys/KeysEditor.svelte`. Agganci:
 `src/core/session.ts` (`sendFromKey`, `sendFromButton`), `src/ui/AutomationEditor.svelte`
 (pulsante), `src/App.svelte` (tasti nella finestra e caricamento).
+
+### F5 e Ctrl+R non ricaricano la pagina
+
+Nella versione di sviluppo F5/Ctrl+R ricaricavano l'interfaccia lasciando aperto il collegamento
+al MUD ("Sei già collegato: scollegati prima"). Ora sono bloccati (F5 resta usabile come tasto
+nella finestra Tasti) e all'avvio un eventuale collegamento rimasto aperto viene chiuso.
+File: `src/App.svelte`.
