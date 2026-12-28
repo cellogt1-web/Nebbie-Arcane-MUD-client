@@ -209,12 +209,23 @@
     background: var(--bg-sunken);
     font-family: var(--font-mono);
   }
+  .tick {
+    position: relative;
+  }
+  /* la scritta in alto nel quadrato, così il numero può essere più grande (29/12) */
   .tick small {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    right: 0;
+    text-align: center;
     font-size: 10px;
+    line-height: 1;
     color: var(--text-dim);
   }
   .tick span {
-    font-size: 24px;
+    margin-top: 8px;
+    font-size: 34px;
     line-height: 1;
   }
   .tick.verde span {
