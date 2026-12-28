@@ -53,7 +53,8 @@
   import RelicContainerAsk from './ui/RelicContainerAsk.svelte';
   import RelicImportDialog from './ui/RelicImportDialog.svelte';
   import { containerNames } from './nebbie/relics/reliquiario';
-  import SpellsEditor from './ui/SpellsEditor.svelte';
+  import CastEditor from './ui/cast/CastEditor.svelte';
+  import { parseCastFile, serializeCastFile, STORAGE_NAME as CAST_NAME } from './nebbie/cast/cast';
   import ScriptsEditor from './ui/ScriptsEditor.svelte';
   import VarsEditor from './ui/vars/VarsEditor.svelte';
   import KeysEditor from './ui/keys/KeysEditor.svelte';
@@ -361,6 +362,16 @@
       session.error(
         `abbreviazioni.json non leggibile (non verrà sovrascritto): ${errorMessage(e)}`,
       );
+    }
+    try {
+      // fork: incantesimi con carattere di cast e tipologie (incantesimi.json)
+      session.setCastFile(parseCastFile(await readData(CAST_NAME)));
+      session.onCastChanged = (f) =>
+        writeData(CAST_NAME, serializeCastFile(f)).catch((e) =>
+          session.error(`Incantesimi non salvati: ${errorMessage(e)}`),
+        );
+    } catch (e) {
+      session.error(`incantesimi.json non leggibile (non verrà sovrascritto): ${errorMessage(e)}`);
     }
     try {
       session.autoTarget.load(parseTargetFile(await readData('bersagli')));
@@ -690,11 +701,11 @@
 {/if}
 
 {#if spellsOpen}
-  <SpellsEditor
-    table={session.spells}
+  <CastEditor
+    file={session.castFile}
     allRows={[...session.allRows.values()]}
-    onsave={(t) => {
-      session.setSpells(t, true);
+    onsave={(f) => {
+      session.setCastFile(f, true);
       spellsOpen = false;
     }}
     onclose={() => (spellsOpen = false)}

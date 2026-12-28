@@ -116,3 +116,32 @@ Nella versione di sviluppo F5/Ctrl+R ricaricavano l'interfaccia lasciando aperto
 al MUD ("Sei già collegato: scollegati prima"). Ora sono bloccati (F5 resta usabile come tasto
 nella finestra Tasti) e all'avvio un eventuale collegamento rimasto aperto viene chiuso.
 File: `src/App.svelte`.
+
+### Incantesimi: carattere di cast e tipologie
+
+Sostituisce le abbreviazioni originali (la finestra Automazioni → "Abbreviazioni incantesimi…"
+apre la nuova). Porta di castSpell 1.01 del DadoMud, decisa il 28/12:
+
+- **Carattere di cast** (`_` di partenza): `_sa` è un cast, `sa` da solo va al MUD com'è. Campo
+  vuoto = come il client originale (abbreviazione da sola). Un'abbreviazione che non c'è
+  (`_xyz`) ferma il comando con un avviso.
+- **Tabella di partenza**: 181 incantesimi; le 127 abbreviazioni del DadoMud, gli altri senza
+  abbreviazione (le riempie l'utente). Tolti i poteri psionici e "Diretto": il server accetta
+  già l'inizio di un comando (`doorw` → doorway, `parser.cpp`).
+- **Tipologie** (ricavate dai bersagli in `spell_list.cpp` del server, dove il DadoMud non le
+  diceva):
+  - standard: con o senza bersaglio (senza, il server va su chi combatti);
+  - self: senza bersaglio il client mette il tuo pg; `1` in fondo = tank impostato
+    (`settank`), `\` = tank del momento (dal prompt), `2`, `3`… = posizione nel Gruppo
+    (arriverà con il Gruppo: ora avvisa);
+  - onlyself: solo su di te, parte sempre senza bersaglio (con un bersaglio avvisa);
+  - target: serve il bersaglio; senza avvisa, tranne quando il bersaglio automatico in
+    combattimento lo aggiunge (disintegrate);
+  - special: il testo dopo passa com'è (find familiar, minor creation, polymorph self, conjure
+    elemental, creeping death, change form, changestaff).
+- Salvati in `incantesimi.json` (il vecchio `abbreviazioni.json` non viene toccato).
+
+File nuovi: `src/nebbie/cast/` (`cast.ts`, `predefiniti.json`, test),
+`src/ui/cast/CastEditor.svelte`. Agganci: `src/core/session.ts` (`expand`, `setCastFile`),
+`src/App.svelte`, `src/ui/panels/AutomationsPanel.svelte` (elenco dei nomi). Quattro test
+dell'autore usano la tabella originale senza carattere (`fromLegacyTable`).

@@ -30,7 +30,6 @@ import { parseAffectFlags, type AffectFlag } from '../nebbie/prompt/affectFlags'
 import { newAccount, type Account, type Profile } from '../nebbie/profiles/profiles';
 import {
   DEFAULT_TABLE,
-  expandSpell,
   importAll,
   parseAllRow,
   type AllRow,
@@ -62,6 +61,7 @@ import { cleanName, IdentifyReader } from '../nebbie/relics/reliquiario';
 import { RelicStore } from '../nebbie/relics/store';
 import { hasClass, NESSUNA, substitute, VarsStore } from '../nebbie/vars/vars';
 import { assist, cambiaArma, tiraArma, WEAPON_COMMANDS } from '../nebbie/weapons/weapons';
+import { defaultCastFile, expandCast, type CastFile } from '../nebbie/cast/cast';
 
 /** Stato mostrato dall'interfaccia. Nell'app è un oggetto `$state` di Svelte. */
 
@@ -209,6 +209,11 @@ export class Session {
   readonly vars = new VarsStore();
   /** Fork: comandi armi e assist del DadoMud (cslash…, tira, assib…), da Impostazioni. */
   armiDadoMud = false;
+  /** Fork: incantesimi con il carattere di cast (`_sa`), tipologie e abbreviazioni. */
+  castFile: CastFile = defaultCastFile();
+  onCastChanged?: (f: CastFile) => void;
+  /** Errori dei cast nell'ultima espansione (il comando non parte). */
+  private castErrors: string[] = [];
   /** Fork: tank per gli assist (`settank nome`); vale per la sessione, di partenza il tuo pg. */
   private tankName?: string;
   /** Automatismi (SPECIFICA 5.4): incantesimi da mantenere e regole sullo stato. */
@@ -1982,10 +1987,16 @@ export class Session {
    */
   private expandAll(commands: string[]): string[] {
     const pg = this.state.promptName ?? this.profile?.nome ?? '';
+    this.castErrors = [];
     const out = commands
       .flatMap((c) => this.automation.expand(c) ?? [c])
       .map((c) => this.expand(c))
       .map((c) => c.replace(/\{pg\}/gi, pg));
+    if (this.castErrors.length) {
+      for (const e of this.castErrors) this.error(`[Incantesimi] ${e}. Comando non mandato.`);
+      this.castErrors = [];
+      return [];
+    }
     // fork: variabili del personaggio; se ne manca una non parte niente (niente "wield {slsh}")
     const mancanti = new Set<string>();
     const done = out.map((c) => {
@@ -2091,13 +2102,33 @@ export class Session {
     return hasClass(this.vars.get('classe'), c);
   }
 
-  /** Abbreviazioni degli incantesimi, se attive nel profilo. */
+  /** Fork: tabella dei cast caricata o modificata (finestra Abbreviazioni incantesimi…). */
+  setCastFile(f: CastFile, salva = false): void {
+    this.castFile = f;
+    if (salva) this.onCastChanged?.(f);
+  }
+
+  /**
+   * Abbreviazioni degli incantesimi, se attive nel profilo. Fork: cast con il carattere e le
+   * tipologie (src/nebbie/cast); un errore ferma il comando (castErrors).
+   */
   private expand(command: string): string {
-    const c = this.profile?.abbreviazioni
-      ? (expandSpell(command, this.spells) ?? command)
-      : command;
+    if (!this.profile?.abbreviazioni) return this.autoTarget.rewrite(command);
+    const r = expandCast(command, this.castFile, {
+      pg: this.state.promptName ?? this.profile?.nome ?? '',
+      tank: this.tank(),
+      tankNow: this.state.tank,
+    });
+    if (!r) return this.autoTarget.rewrite(command);
+    if (!r.ok) {
+      this.castErrors.push(r.errore);
+      return command;
+    }
     // in combattimento, il mob agli incantesimi che vogliono il bersaglio (disintegrate)
-    return this.autoTarget.rewrite(c);
+    const c = this.autoTarget.rewrite(r.comando);
+    if (r.tipo === 'target' && c === `cast '${r.nome}'`)
+      this.castErrors.push(`${r.nome}: serve il bersaglio (una parola dopo l'abbreviazione)`);
+    return c;
   }
 
   private showEcho(text: string): void {

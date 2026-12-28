@@ -9,7 +9,7 @@
     type RuleEvent,
   } from '../../core/rules/rules';
   import { MUDLET_KEEP, type KeepEntry } from '../../nebbie/keep/keepActive';
-  import { spellNames as allSpellNames } from '../../nebbie/spells/abbreviations';
+  import { castNames } from '../../nebbie/cast/cast';
 
   /**
    * Pannello Automatismi (SPECIFICA 5.4): incantesimi da mantenere, regole sullo stato,
@@ -20,7 +20,7 @@
 
   const spellNames = $derived.by(() => {
     void sessionState.auto.versione;
-    return allSpellNames(session.spells);
+    return castNames(session.castFile);
   });
 
   // La configurazione si rilegge quando cambia la versione o arriva un'azione.

@@ -11,6 +11,8 @@ import {
 } from '../nebbie/keep/autoConfig';
 import { presetRules } from './rules/rules';
 import { initialState, Session } from './session';
+import { fromLegacyTable } from '../nebbie/cast/cast';
+import { DEFAULT_TABLE } from '../nebbie/spells/abbreviations';
 import { spansText } from './spans';
 import type { ServerEvent, WireLine } from './types';
 
@@ -149,6 +151,8 @@ describe('Session', () => {
 describe('Session: abbreviazioni degli incantesimi', () => {
   it('espande e mostra nell eco cosa è partito', async () => {
     const { session, emit, line, sent, shown } = await connected();
+    // fork: tabella originale del client, senza carattere di cast
+    session.setCastFile(fromLegacyTable(DEFAULT_TABLE));
     const cmds = vi.fn();
     session.bus.on('commandSent', cmds);
     emit({ type: 'lines', lines: [line('Pg H1 M2 V3 X4>> ', true)] });
@@ -170,6 +174,8 @@ describe('Session: abbreviazioni degli incantesimi', () => {
 
   it('in combattimento disintegrate prende il mob da solo, gli altri restano come sono (log del 2026-12-19)', async () => {
     const { session, emit, line, sent, shown } = await connected();
+    // fork: tabella originale del client, senza carattere di cast
+    session.setCastFile(fromLegacyTable(DEFAULT_TABLE));
     const saved: string[][] = [];
     session.onTargetSpellsChanged = (s) => saved.push(s);
     emit({
@@ -472,6 +478,8 @@ describe('Session: tick dagli att ravvicinati', () => {
 describe('Session: alias e trigger dell utente', () => {
   it('alias espanso prima delle abbreviazioni, eco con la freccia', async () => {
     const { session, sent, shown } = await connected();
+    // fork: tabella originale del client, senza carattere di cast
+    session.setCastFile(fromLegacyTable(DEFAULT_TABLE));
     const f = emptyAutomation();
     f.alias.push({
       ...newAlias(f.gruppi[0].id),
@@ -519,6 +527,8 @@ describe('Session: alias e trigger dell utente', () => {
 describe('Session: pulsanti', () => {
   it('manda come se fosse scritto, senza cronologia, con l etichetta nell output', async () => {
     const { session, sent, shown } = await connected();
+    // fork: tabella originale del client, senza carattere di cast
+    session.setCastFile(fromLegacyTable(DEFAULT_TABLE));
     await session.sendFromButton('Attacco', 'mm orco;#2 n');
     expect(sent).toEqual(["cast 'magic missile' orco", 'n', 'n']);
     expect(session.history.all).toEqual([]);
@@ -1159,5 +1169,20 @@ describe('Session: armi e assist del DadoMud (fork)', () => {
     await session.sendInput('rem {tank}');
     await tick();
     expect(sent).toEqual(['assist Montero', 'bash', 'rem Montero']);
+  });
+});
+
+describe('Session: cast con il carattere (fork)', () => {
+  it('_sa sul pg, _sa1 sul tank, sa da solo al MUD, errori fermano il comando', async () => {
+    const { session, sent, shown } = await connected();
+    await session.sendInput('settank Montero');
+    await session.sendInput('_sa;_sa1;sa');
+    expect(sent.slice(-3)).toEqual(["cast 'sanctuary' Rigel", "cast 'sanctuary' Montero", 'sa']);
+    const n = sent.length;
+    await session.sendInput('_xyz;look');
+    await session.sendInput('_po');
+    expect(sent).toHaveLength(n);
+    expect(shown().some((l) => l.includes('abbreviazione che non c'))).toBe(true);
+    expect(shown().some((l) => l.includes('portal: serve il bersaglio'))).toBe(true);
   });
 });
