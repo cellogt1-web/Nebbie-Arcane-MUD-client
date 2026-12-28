@@ -54,6 +54,7 @@
   import RelicImportDialog from './ui/RelicImportDialog.svelte';
   import { containerNames } from './nebbie/relics/reliquiario';
   import CastEditor from './ui/cast/CastEditor.svelte';
+  import Fascia from './ui/fascia/Fascia.svelte';
   import { parseCastFile, serializeCastFile, STORAGE_NAME as CAST_NAME } from './nebbie/cast/cast';
   import ScriptsEditor from './ui/ScriptsEditor.svelte';
   import VarsEditor from './ui/vars/VarsEditor.svelte';
@@ -628,7 +629,11 @@
         onpress={pressButton}
         onedit={() => (buttonsOpen = true)}
       />
-      <Bars vitals={sessionState.vitals} oro={sessionState.oro} />
+      {#if settings.fascia.attiva}
+        <Fascia state={sessionState} opts={settings.fascia} />
+      {:else}
+        <Bars vitals={sessionState.vitals} oro={sessionState.oro} />
+      {/if}
       <SequenceStrip {session} {sessionState} />
       <InputLine bind:this={inputLine} {session} {sessionState} onpage={(d) => output?.page(d)} />
     </div>

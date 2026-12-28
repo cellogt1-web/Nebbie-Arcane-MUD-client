@@ -128,6 +128,34 @@
       </table>
     </section>
     <section>
+      <h3>Barra sotto</h3>
+      <label class="inline"
+        ><input type="checkbox" bind:checked={draft.fascia.attiva} /> Barra come il DadoMud: combat, barre,
+        dati del pg, incantesimi e tick (al posto delle barre normali)</label
+      >
+      <div class="fascia-opts" class:off={!draft.fascia.attiva}>
+        <label class="inline"
+          ><input type="checkbox" bind:checked={draft.fascia.combat} /> Combat</label
+        >
+        <label class="inline"><input type="checkbox" bind:checked={draft.fascia.nomi} /> Nomi</label
+        >
+        <label class="inline"
+          ><input type="checkbox" bind:checked={draft.fascia.condizione} /> Condizione scritta</label
+        >
+        <label class="inline" title="Arriverà con il Combat"
+          ><input type="checkbox" bind:checked={draft.fascia.lag} /> Lag (in arrivo)</label
+        >
+        <label class="inline"
+          ><input type="checkbox" bind:checked={draft.fascia.incantesimi} /> Incantesimi</label
+        >
+        <label class="inline"><input type="checkbox" bind:checked={draft.fascia.tick} /> Tick</label
+        >
+        <label class="inline"
+          ><input type="checkbox" bind:checked={draft.fascia.info} /> Dati del pg</label
+        >
+      </div>
+    </section>
+    <section>
       <h3>Comandi del DadoMud</h3>
       <label class="inline"
         ><input type="checkbox" bind:checked={draft.armiDadoMud} /> Armi e assist: cslash, cblunt, cpierce,
@@ -275,5 +303,15 @@
   .path {
     flex: 1;
     min-width: 0;
+  }
+  .fascia-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 6px;
+    padding-left: 24px;
+  }
+  .fascia-opts.off {
+    opacity: 0.5;
   }
 </style>

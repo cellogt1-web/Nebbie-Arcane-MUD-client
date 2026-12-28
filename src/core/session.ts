@@ -62,6 +62,7 @@ import { RelicStore } from '../nebbie/relics/store';
 import { hasClass, NESSUNA, substitute, VarsStore } from '../nebbie/vars/vars';
 import { assist, cambiaArma, tiraArma, WEAPON_COMMANDS } from '../nebbie/weapons/weapons';
 import { defaultCastFile, expandCast, type CastFile } from '../nebbie/cast/cast';
+import { FasciaEngine, initialFascia, type FasciaState } from '../nebbie/fascia/fascia';
 
 /** Stato mostrato dall'interfaccia. Nell'app è un oggetto `$state` di Svelte. */
 
@@ -89,6 +90,16 @@ const BREAKABLE = new Set(['invisibility', 'improved invisibility', 'mirror imag
 const NEXT_AFTER_AUTO_MS = 8000;
 /** Un prompt prima di tanto dall'invio non è la risposta (nessun MUD risponde così in fretta). */
 const AUTO_REPLY_MIN_MS = 40;
+
+/** Fork: dati del pg nella terza riga della barra sotto. */
+export interface FasciaInfo {
+  nome?: string;
+  classe?: string;
+  tank?: string;
+  impugnata?: string;
+  /** Solo per il monaco: l'hold della mano libera (holdchange). */
+  hold?: string;
+}
 
 export interface SessionState {
   conn: ConnState;
@@ -119,6 +130,8 @@ export interface SessionState {
   timers: AffectTimer[];
   /** Fase e durata del tick, ricavate dalle scadenze degli incantesimi. */
   tick: TickSnapshot;
+  /** Fork: barra sotto (tick del DadoMud, combat, incantesimi tracciati, dati del pg). */
+  fascia: FasciaState & { info: FasciaInfo };
   /** Sequenza in corso o ferma (percorso, cambio di set…), se c'è. */
   sequence?: SequenceState;
   /** Registrazione di un percorso in corso (`rec`). */
@@ -155,6 +168,7 @@ export function initialState(): SessionState {
     chat: [],
     timers: [],
     tick: new TickClock().snapshot,
+    fascia: { ...initialFascia(), info: {} },
     pathsVersion: 0,
     modules: { fabbro: false, mantieni: false, regole: false },
     auto: { versione: 0, attesa: [], azioni: [] },
@@ -214,6 +228,9 @@ export class Session {
   onCastChanged?: (f: CastFile) => void;
   /** Errori dei cast nell'ultima espansione (il comando non parte). */
   private castErrors: string[] = [];
+  /** Fork: motore della barra sotto e il suo secondo (tick del DadoMud). */
+  private fasciaEngine?: FasciaEngine;
+  private fasciaTimer: ReturnType<typeof setInterval> | null = null;
   /** Fork: tank per gli assist (`settank nome`); vale per la sessione, di partenza il tuo pg. */
   private tankName?: string;
   /** Automatismi (SPECIFICA 5.4): incantesimi da mantenere e regole sullo stato. */
@@ -340,6 +357,7 @@ export class Session {
     });
     // Variabili: gli script hanno sempre i valori aggiornati, e un evento quando ne cambia una.
     this.vars.onChange = (nome, valore) => {
+      this.updateFasciaInfo();
       this.scripts.varsChanged(this.vars.all());
       if (nome) this.scripts.event('variabile', { nome, valore });
     };
@@ -615,6 +633,7 @@ export class Session {
       }
     });
     this.bus.on('affectsList', ({ incantesimi }) => {
+      this.fascia().att(incantesimi);
       this.state.att = { incantesimi, letto: Date.now() };
     });
     // `score` dà i massimi veri e i valori attuali: le barre si aggiornano subito.
@@ -1696,6 +1715,8 @@ export class Session {
           const was = this.state.conn;
           this.state.conn = ev.state;
           if (ev.state === 'connected') this.userDisconnect = false;
+          if (ev.state === 'connected') this.startFascia();
+          if (ev.state === 'disconnected') this.stopFascia();
           if (ev.state === 'disconnected' && was === 'connected' && !this.userDisconnect)
             this.onAlert?.('disconnesso', ev.message);
           if (ev.state === 'disconnected') {
@@ -1763,11 +1784,15 @@ export class Session {
           }
           this.flagsChanged(flags, fight || wasFighting);
         }
+        this.fascia().prompt(part.text);
+        if (part.data.nome) this.updateFasciaInfo();
         this.bus.emit('prompt', part.data);
         this.scripts.prompt(this.scriptState());
         return;
       }
       const line = this.output.push('mud', part.spans);
+      // fork: barra sotto (scadenze e meteo per il tick, parte tecnica del prompt su riga sua)
+      this.fascia().line(part.text);
       if (this.autoLogin?.active) this.runLogin(this.autoLogin.onText(part.text));
       else if (!this.autoLogin) this.loginHint(part.text);
       if (wire.partial && i === parts.length - 1) {
@@ -2034,6 +2059,7 @@ export class Session {
     }
     if (word === 'settank' && !this.vars.def('tank')) {
       if (args) this.tankName = args;
+      this.updateFasciaInfo();
       say(`tank = ${this.tank()}${args ? '' : ' (settank nome per cambiarlo)'}`);
       return true;
     }
@@ -2056,6 +2082,39 @@ export class Session {
     if (!this.vars.set(m[1], m[2] ?? ''))
       this.error(`[Variabili] #var: la variabile "${m[1]}" non esiste.`);
     return true;
+  }
+
+  /** Fork: il motore della barra sotto (creato alla prima riga). */
+  private fascia(): FasciaEngine {
+    this.fasciaEngine ??= new FasciaEngine(this.state.fascia);
+    return this.fasciaEngine;
+  }
+
+  /** Fork: il secondo del tick del DadoMud parte col collegamento. */
+  private startFascia(): void {
+    this.stopFascia();
+    this.fasciaTimer = setInterval(() => this.fascia().step(), 1000);
+    this.updateFasciaInfo();
+  }
+
+  private stopFascia(): void {
+    if (this.fasciaTimer) clearInterval(this.fasciaTimer);
+    this.fasciaTimer = null;
+  }
+
+  /** Fork: terza riga della barra sotto. */
+  private updateFasciaInfo(): void {
+    const v = (n: string) => {
+      const x = this.vars.get(n);
+      return x && x !== NESSUNA ? x : undefined;
+    };
+    this.state.fascia.info = {
+      nome: this.state.promptName ?? this.profile?.nome,
+      classe: v('classe'),
+      tank: this.tank() || undefined,
+      impugnata: v('impugnata'),
+      hold: this.haClasse('MK') ? v('holdchange') : undefined,
+    };
   }
 
   /** Fork: il tank per gli assist: quello di `settank`, altrimenti il tuo personaggio. */

@@ -14,6 +14,29 @@ export interface AlertChoice {
   notifica: boolean;
 }
 
+/** Fork: cosa mostra la barra sotto. */
+export interface FasciaSettings {
+  attiva: boolean;
+  combat: boolean;
+  nomi: boolean;
+  condizione: boolean;
+  lag: boolean;
+  incantesimi: boolean;
+  tick: boolean;
+  info: boolean;
+}
+
+export const FASCIA_DEFAULT: FasciaSettings = {
+  attiva: false,
+  combat: true,
+  nomi: true,
+  condizione: true,
+  lag: false,
+  incantesimi: true,
+  tick: true,
+  info: true,
+};
+
 export interface Settings {
   versione: 1;
   tema: Tema;
@@ -37,6 +60,8 @@ export interface Settings {
   comandiPannello: boolean;
   /** Fork: comandi armi e assist del DadoMud (cslash…, tira, assib…). */
   armiDadoMud: boolean;
+  /** Fork: barra sotto come il DadoMud (combat, barre, dati del pg, incantesimi, tick). */
+  fascia: FasciaSettings;
 }
 
 export const ALERT_LABELS: Record<AlertKind, string> = {
@@ -74,6 +99,7 @@ export function defaultSettings(): Settings {
     reliquiario: '',
     comandiPannello: false,
     armiDadoMud: false,
+    fascia: { ...FASCIA_DEFAULT },
   };
 }
 
@@ -111,6 +137,12 @@ export function parseSettings(json: string | null): Settings {
     reliquiario: typeof d.reliquiario === 'string' ? d.reliquiario.trim() : '',
     comandiPannello: d.comandiPannello === true,
     armiDadoMud: d.armiDadoMud === true,
+    fascia: Object.fromEntries(
+      Object.entries(FASCIA_DEFAULT).map(([k, v]) => {
+        const x = (d.fascia as Record<string, unknown> | undefined)?.[k];
+        return [k, typeof x === 'boolean' ? x : v];
+      }),
+    ) as unknown as FasciaSettings,
   };
 }
 

@@ -152,3 +152,28 @@ Con la scala diversa dal 100% (Impostazioni → Aspetto) le righe lunghe dell'ou
 capo sopra la riga successiva: la larghezza dei caratteri veniva misurata già scalata, mentre
 quella della finestra no. Ora si misura senza la scala. Correzione per tutti, da proporre
 all'autore. File: `src/ui/Output.svelte`.
+
+### Barra sotto come il DadoMud
+
+Interruttore: Impostazioni → Barra sotto (spento di partenza; si sceglie anche cosa mostrare).
+Disposizione decisa il 29/12: a sinistra combat (sopra), barre del pg, dati del pg (sotto); a
+destra i quadretti degli incantesimi uno sopra l'altro (SA, FS) e il tick, quadrato alto quanto
+la barra.
+
+- **Tick** (logica del DadoMud: Tick_Timer, TickStep, TickReset): contatore 75 → 0 al secondo,
+  a 0 riparte da 75; le 106 frasi di scadenza e gli 8 messaggi del meteo lo rimettono a 75.
+  Numero verde sopra 20, arancio sopra 10, rosso sotto. Il tick del client originale (pannello
+  Statistiche) resta com'era.
+- **Combat**: nomi dalla parte tecnica del prompt (`@tank@mob@…`), condizioni da `( … / … )`,
+  barre a 7 livelli (StatoPG.Condizioni). Il lag ha il posto e l'interruttore: arriverà con il
+  Combat.
+- **Quadretti**: stato dalle lettere a posto fisso della parte tecnica (`[----S-T-D--]`);
+  tick residui dalla durata nota (sanc 3, fs 3) o da `att`, giù di 1 a ogni giro del tick (al
+  massimo uno ogni 5 s). Colori di TickSpellRidisegna: verde, giallo a 1, arancio a 0, rosso
+  scaduto, grigio mai lanciato.
+- **Dati del pg**: nome, classe, tank (`settank`), arma impugnata, hold per il monaco.
+- Formati del MUD in `src/nebbie/fascia/formati.json`.
+
+File nuovi: `src/nebbie/fascia/` (+ test), `src/ui/fascia/Fascia.svelte`. Agganci:
+`src/core/session.ts` (stato `fascia`, righe e prompt al motore, secondo del tick),
+`src/core/settings.ts` (`fascia`), `src/ui/SettingsDialog.svelte`, `src/App.svelte`.
