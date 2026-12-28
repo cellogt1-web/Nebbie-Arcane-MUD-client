@@ -71,3 +71,41 @@ File nuovi: `src/nebbie/vars/` (`vars.ts` + test), `src/ui/vars/VarsEditor.svelt
 `src/core/scripts/vars-worker.test.ts`. Agganci: `src/core/session.ts` (sostituzione,
 `set…`/`var`/`#var`), `src/core/scripts/scripts.ts` e `bootstrap.ts` (API script),
 `src/ui/AutomationEditor.svelte` (pulsante e pulsantini), `src/ui/ButtonEditor.svelte`, `src/App.svelte` (caricamento e finestra).
+
+### Armi e assist del DadoMud
+
+Interruttore: Impostazioni → Comandi del DadoMud → "Armi e assist" (spento di partenza). Porta
+di ArmiDadoMud 1.02 e degli alias assist, con le Variabili del personaggio:
+
+- `cslash`, `cblunt`, `cpierce`, `ccause`, `cdig`, `ccut`: cambio arma dallo `zaino`; aggiornano
+  `impugnata`. Monaco (`classe` con MK): andata togliendo `holdchange`, ritorno se l'arma è già
+  in mano (o non è impostata).
+- `tira [direzione] bersaglio`: direzione abbreviata scritta per intero (`no` → `north`, `su` →
+  `south`, `alto` → `up`); il non monaco toglie e rimette l'arma.
+- `assib` (bash), `assik` (kick), `assid` (dispel magic), `assidis` (disarm), `assibd` (disarm
+  per il monaco, bash per gli altri): `assist <tank>` + l'azione.
+- `settank nome`: tank per la sessione (non salvato), di partenza il tuo personaggio. `{tank}`
+  vale nei comandi. Sempre attivo, anche con l'interruttore spento.
+- I comandi delle armi vanno al MUD così come sono, senza alias. Una variabile non impostata
+  ferma il comando e l'output dice quale impostare.
+
+File nuovi: `src/nebbie/weapons/` (+ test). Agganci: `src/core/session.ts` (`weaponCommand`,
+`settank`, `{tank}`), `src/core/settings.ts` (`armiDadoMud`), `src/ui/SettingsDialog.svelte`,
+`src/App.svelte`.
+
+### Tasti
+
+Finestra Automazioni → "Tasti…". Un tasto o una combinazione manda un comando come se l'avessi
+scritto (alias, `;`, variabili, comandi del client), anche mentre si scrive; per tutti o per un
+personaggio (vince quello del personaggio); vince anche sulle scorciatoie dei pulsanti. Da soli
+valgono F1-F24 e il tastierino (distinto dalla fila dei numeri); gli altri tasti solo con Ctrl,
+Alt o ⌘/Win. "Tasti del DadoMud" aggiunge: tastierino 8/2/6/4 movimenti, 5 look, − up, + down,
+. `_sa`; F1-F6 armi; F10 assik, F11 assid, F12 assibd. Salvati in `tasti.json`. Senza tasti
+definiti non cambia niente.
+
+Anche i pulsanti ora eseguono i comandi del client (come la riga di comando): prima un pulsante
+con `cslash` o `setslash spada` andava al MUD.
+
+File nuovi: `src/nebbie/keys/` (+ test), `src/ui/keys/KeysEditor.svelte`. Agganci:
+`src/core/session.ts` (`sendFromKey`, `sendFromButton`), `src/ui/AutomationEditor.svelte`
+(pulsante), `src/App.svelte` (tasti nella finestra e caricamento).

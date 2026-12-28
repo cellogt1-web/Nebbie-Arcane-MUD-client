@@ -128,6 +128,13 @@
       </table>
     </section>
     <section>
+      <h3>Comandi del DadoMud</h3>
+      <label class="inline"
+        ><input type="checkbox" bind:checked={draft.armiDadoMud} /> Armi e assist: cslash, cblunt, cpierce,
+        ccause, cdig, ccut, tira, assib, assik, assid, assidis, assibd (usano le Variabili)</label
+      >
+    </section>
+    <section>
       <h3>Reliquiario</h3>
       <p class="hint">
         Il database degli oggetti della pagina <code>identi.html</code>: ogni identify e ogni

@@ -28,6 +28,7 @@
     onspells,
     onscripts,
     onvars,
+    onkeys,
     vars = [],
   }: {
     file: AutomationFile;
@@ -41,6 +42,8 @@
     onscripts?: () => void;
     /** Apre le variabili del personaggio (fork). */
     onvars?: () => void;
+    /** Apre i tasti (fork). */
+    onkeys?: () => void;
     /** Variabili del personaggio per i pulsantini sotto i campi "Manda" (fork). */
     vars?: VarChip[];
   } = $props();
@@ -175,6 +178,7 @@
     {#if onspells}<button onclick={onspells}>Abbreviazioni incantesimi…</button>{/if}
     {#if onscripts}<button onclick={onscripts}>Script…</button>{/if}
     {#if onvars}<button onclick={onvars}>Variabili…</button>{/if}
+    {#if onkeys}<button onclick={onkeys}>Tasti…</button>{/if}
     <button class="close" onclick={onclose} aria-label="Chiudi">✕</button>
   </header>
 

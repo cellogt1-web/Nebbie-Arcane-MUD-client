@@ -1075,9 +1075,7 @@ describe('Reliquiario nella sessione (2026-11-17)', () => {
       slot: 'sul dito destro',
       stats: { HIT: 29 },
     });
-    expect(db.pg.Rigel.eq).toEqual([
-      { slot: 'sul dito destro', nome: 'Il sigillo delle ombre' },
-    ]);
+    expect(db.pg.Rigel.eq).toEqual([{ slot: 'sul dito destro', nome: 'Il sigillo delle ombre' }]);
     expect(t.session.state.relics.oggetti).toBe(1);
     expect(asked).toEqual([{ chiave: 'sigillo ombre', nome: 'Il sigillo delle ombre' }]);
     expect(t.shown().some((l) => l.includes('[Reliquiario] nuovo: Il sigillo delle ombre'))).toBe(
@@ -1126,5 +1124,40 @@ describe('Session: variabili del personaggio (fork)', () => {
     await session.sendInput('setclasse CL/MK');
     expect(session.haClasse('MK')).toBe(true);
     expect(session.haClasse('WA')).toBe(false);
+  });
+});
+
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+describe('Session: armi e assist del DadoMud (fork)', () => {
+  it('spenti: cslash va al MUD; accesi: cambio arma, impugnata aggiornata, tira, assist', async () => {
+    const { session, sent } = await connected();
+    await session.sendInput('cslash');
+    expect(sent).toEqual(['cslash']);
+    session.armiDadoMud = true;
+    await session.sendInput('setzaino zaino');
+    await session.sendInput('setslash spada');
+    await session.sendInput('settiro giavellotto');
+    await session.sendInput('cslash');
+    await tick();
+    expect(sent.slice(1)).toEqual(['rem zaino', 'get spada zaino', 'wield spada', 'wear zaino']);
+    expect(session.vars.get('impugnata')).toBe('spada');
+    sent.length = 0;
+    await session.sendInput('tira no orco');
+    await tick();
+    expect(sent).toEqual([
+      'rem spada',
+      'rem zaino',
+      'get giavellotto zaino',
+      'wear zaino',
+      'throw giavellotto north orco',
+      'wield spada',
+    ]);
+    sent.length = 0;
+    await session.sendInput('settank Montero');
+    await session.sendInput('assib');
+    await session.sendInput('rem {tank}');
+    await tick();
+    expect(sent).toEqual(['assist Montero', 'bash', 'rem Montero']);
   });
 });

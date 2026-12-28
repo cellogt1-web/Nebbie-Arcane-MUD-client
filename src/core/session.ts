@@ -61,6 +61,7 @@ import { emptyVitals, updateVitals, type Vitals } from './vitals';
 import { cleanName, IdentifyReader } from '../nebbie/relics/reliquiario';
 import { RelicStore } from '../nebbie/relics/store';
 import { hasClass, NESSUNA, substitute, VarsStore } from '../nebbie/vars/vars';
+import { assist, cambiaArma, tiraArma, WEAPON_COMMANDS } from '../nebbie/weapons/weapons';
 
 /** Stato mostrato dall'interfaccia. Nell'app è un oggetto `$state` di Svelte. */
 
@@ -206,6 +207,10 @@ export class Session {
   private readonly automation = new AutomationEngine();
   /** Fork cellogt1-web: variabili del personaggio (`{nome}`, `set<nome>`, `var`, `#var`). */
   readonly vars = new VarsStore();
+  /** Fork: comandi armi e assist del DadoMud (cslash…, tira, assib…), da Impostazioni. */
+  armiDadoMud = false;
+  /** Fork: tank per gli assist (`settank nome`); vale per la sessione, di partenza il tuo pg. */
+  private tankName?: string;
   /** Automatismi (SPECIFICA 5.4): incantesimi da mantenere e regole sullo stato. */
   readonly keep: KeepActive;
   readonly rules: RulesEngine;
@@ -1274,6 +1279,12 @@ export class Session {
     const word = /^(\S+)(?:\s+(.*))?$/.exec(text);
     if (word && this.scripts.command(word[1], word[2] ?? '')) return true;
     if (word && this.varCommand(word[1].toLowerCase(), word[2]?.trim() ?? '')) return true;
+    if (
+      word &&
+      this.armiDadoMud &&
+      this.weaponCommand(word[1].toLowerCase(), word[2]?.trim() ?? '')
+    )
+      return true;
     if (word && word[1].toLowerCase() === 'script') {
       this.scriptCommand(word[2] ?? '');
       return true;
@@ -1825,7 +1836,24 @@ export class Session {
       return;
     }
     if (this.state.password) return;
-    await this.sendLabelled(`▶ ${label}`, this.expandAll(parseInput(raw)));
+    // fork: anche i comandi del client (cslash, setslash, mappa…) come nella riga di comando
+    await this.sendLabelled(`▶ ${label}`, this.expandAll(this.withoutBuiltins(raw)));
+  }
+
+  /** Fork: un tasto (finestra Tasti…) manda il suo comando come se l'avessi scritto. */
+  async sendFromKey(label: string, raw: string): Promise<void> {
+    if (this.state.conn !== 'connected') {
+      this.system('Non sei collegato.');
+      return;
+    }
+    if (this.state.password) return;
+    const cmds = this.withoutBuiltins(raw);
+    if (cmds.length) await this.sendLabelled(`⌨ ${label}`, this.expandAll(cmds));
+  }
+
+  /** Esegue i comandi del client di una riga con `;` e restituisce quelli per il MUD. */
+  private withoutBuiltins(raw: string): string[] {
+    return parseInput(raw).filter((c) => !this.builtin(c));
   }
 
   private async sendLabelled(label: string, commands: string[]): Promise<void> {
@@ -1961,7 +1989,7 @@ export class Session {
     // fork: variabili del personaggio; se ne manca una non parte niente (niente "wield {slsh}")
     const mancanti = new Set<string>();
     const done = out.map((c) => {
-      const r = substitute(c, (n) => this.vars.get(n));
+      const r = substitute(c, (n) => this.vars.get(n) ?? (n === 'tank' ? this.tank() : undefined));
       r.mancanti.forEach((m) => mancanti.add(m));
       return r.text;
     });
@@ -1990,6 +2018,12 @@ export class Session {
       });
       say(`di ${pg} (set<nome> valore per cambiarle, finestra Automazioni → Variabili…):`);
       for (const l of lines) this.system(l);
+      this.system(`  ${'Sessione'.padEnd(12)} ${'tank'.padEnd(12)} ${this.tank()} (settank nome)`);
+      return true;
+    }
+    if (word === 'settank' && !this.vars.def('tank')) {
+      if (args) this.tankName = args;
+      say(`tank = ${this.tank()}${args ? '' : ' (settank nome per cambiarlo)'}`);
       return true;
     }
     if (!word.startsWith('set') || word.length <= 3) return false;
@@ -2010,6 +2044,45 @@ export class Session {
     if (!m) return /^#var\s*$/i.test(text.trim());
     if (!this.vars.set(m[1], m[2] ?? ''))
       this.error(`[Variabili] #var: la variabile "${m[1]}" non esiste.`);
+    return true;
+  }
+
+  /** Fork: il tank per gli assist: quello di `settank`, altrimenti il tuo personaggio. */
+  private tank(): string {
+    return this.tankName ?? this.state.promptName ?? this.profile?.nome ?? '';
+  }
+
+  /**
+   * Fork: cambio arma (cslash, cblunt, cpierce, ccause, cdig, ccut), `tira [dir] bersaglio` e
+   * assist al tank (assib, assik, assid, assidis, assibd). Porta di ArmiDadoMud 1.02: i comandi
+   * vanno al MUD così come sono (niente alias) e `impugnata` si aggiorna.
+   */
+  private weaponCommand(word: string, args: string): boolean {
+    const monaco = this.haClasse('MK');
+    const v = { get: (n: string) => this.vars.get(n) };
+    let r;
+    if (WEAPON_COMMANDS[word] && !args) r = cambiaArma(WEAPON_COMMANDS[word], v, monaco);
+    else if (word === 'tira' && args) r = tiraArma(args, v, monaco);
+    else {
+      const c = !args ? assist(word, this.tank(), monaco) : undefined;
+      if (!c) return false;
+      if (!this.tank()) {
+        this.error('[Armi] nessun tank: settank nome');
+        return true;
+      }
+      void this.sendLabelled(`⚔ ${word}`, c);
+      return true;
+    }
+    if ('errore' in r) {
+      this.error(`[Armi] ${word}: ${r.errore}`);
+      return true;
+    }
+    if (this.state.conn !== 'connected') {
+      this.system('Non sei collegato.');
+      return true;
+    }
+    void this.sendLabelled(`⚔ ${word}`, r.comandi);
+    if (this.vars.get('impugnata') !== r.impugnata) this.vars.set('impugnata', r.impugnata);
     return true;
   }
 

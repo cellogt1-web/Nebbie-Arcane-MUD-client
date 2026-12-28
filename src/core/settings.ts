@@ -35,6 +35,8 @@ export interface Settings {
    * invece che in fondo a tutta larghezza. Spento = come l'originale.
    */
   comandiPannello: boolean;
+  /** Fork: comandi armi e assist del DadoMud (cslash…, tira, assib…). */
+  armiDadoMud: boolean;
 }
 
 export const ALERT_LABELS: Record<AlertKind, string> = {
@@ -71,6 +73,7 @@ export function defaultSettings(): Settings {
     sogliaHp: 30,
     reliquiario: '',
     comandiPannello: false,
+    armiDadoMud: false,
   };
 }
 
@@ -107,6 +110,7 @@ export function parseSettings(json: string | null): Settings {
     sogliaHp: clamp(d.sogliaHp, 5, 90, def.sogliaHp),
     reliquiario: typeof d.reliquiario === 'string' ? d.reliquiario.trim() : '',
     comandiPannello: d.comandiPannello === true,
+    armiDadoMud: d.armiDadoMud === true,
   };
 }
 

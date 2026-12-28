@@ -56,6 +56,17 @@
   import SpellsEditor from './ui/SpellsEditor.svelte';
   import ScriptsEditor from './ui/ScriptsEditor.svelte';
   import VarsEditor from './ui/vars/VarsEditor.svelte';
+  import KeysEditor from './ui/keys/KeysEditor.svelte';
+  import {
+    comboOf,
+    keyLabel,
+    keysFor,
+    parseKeys,
+    serializeKeys,
+    emptyKeys,
+    STORAGE_NAME as KEYS_NAME,
+    type KeysFile,
+  } from './nebbie/keys/keys';
   import { placeholders, type VarDef } from './nebbie/vars/vars';
   import { parseScripts } from './core/scripts/scripts';
   import { parseSpellFile, serializeSpellFile } from './nebbie/spells/abbreviations';
@@ -90,6 +101,21 @@
   let scriptsOpen = $state(false);
   /** Variabili del personaggio (fork: si apre dalla finestra Automazioni). */
   let varsOpen = $state(false);
+  /** Tasti (fork: si aprono dalla finestra Automazioni). */
+  let keysOpen = $state(false);
+  let keysFile = $state<KeysFile>(emptyKeys());
+  let keysReadFailed = false;
+  const activeKeys = $derived(keysFor(keysFile, selectedId));
+
+  async function persistKeys(f: KeysFile) {
+    if (keysReadFailed) return session.error('Tasti non salvati: tasti.json non era leggibile.');
+    keysFile = f;
+    try {
+      await writeData(KEYS_NAME, serializeKeys(f));
+    } catch (e) {
+      session.error(`Tasti non salvati: ${errorMessage(e)}`);
+    }
+  }
   /** Cresce quando cambiano le variabili: rinfresca i pulsantini nelle finestre aperte. */
   let varsVersion = $state(0);
   const varChips = $derived.by(() => {
@@ -135,6 +161,7 @@
     root.style.setProperty('--output-size', `${s.testo}px`);
     root.style.setProperty('zoom', String(s.scala / 100));
     session.alertHp = s.sogliaHp;
+    session.armiDadoMud = s.armiDadoMud;
   }
   session.relicIo = { read: readRelics, write: writeRelics, readMobs };
   /** Identify in gioco in attesa della risposta "in che contenitore?". */
@@ -306,6 +333,12 @@
     applySettings(settings);
     void session.relics.setFolder(settings.reliquiario);
     await session.vars.loadDefs();
+    try {
+      keysFile = parseKeys(await readData(KEYS_NAME));
+    } catch (e) {
+      keysReadFailed = true;
+      session.error(`tasti.json non leggibile: ${errorMessage(e)}`);
+    }
     try {
       session.setScripts(parseScripts(await readData('script')));
       session.onScriptsChanged = (f) =>
@@ -502,7 +535,16 @@
       spellsOpen ||
       scriptsOpen ||
       varsOpen ||
+      keysOpen ||
       relicImportOpen;
+    // fork: tasti (finestra Tasti…), prima delle scorciatoie dei pulsanti
+    const combo = modal ? null : comboOf(e);
+    const bind = combo ? activeKeys.get(combo) : undefined;
+    if (bind) {
+      e.preventDefault();
+      void session.sendFromKey(keyLabel(bind.tasto), bind.comando);
+      return;
+    }
     // Scorciatoie dei pulsanti (F1-F12, ⌥1-⌥0): valgono anche mentre si scrive.
     const shortcut = modal ? null : shortcutOf(e);
     const button = shortcut && visibleButtons.find((b) => b.tasto === shortcut);
@@ -608,6 +650,20 @@
       session.stopUnsavedScripts();
       scriptsOpen = false;
     }}
+  />
+{/if}
+
+{#if keysOpen}
+  <KeysEditor
+    file={keysFile}
+    profiles={profilesFile.profili}
+    buttons={buttonsFile.pulsanti}
+    vars={varChips}
+    onsave={(f) => {
+      void persistKeys(f);
+      keysOpen = false;
+    }}
+    onclose={() => (keysOpen = false)}
   />
 {/if}
 
@@ -732,6 +788,7 @@
     onspells={() => (spellsOpen = true)}
     onscripts={() => (scriptsOpen = true)}
     onvars={() => (varsOpen = true)}
+    onkeys={() => (keysOpen = true)}
     vars={varChips}
     file={automation}
     profiles={profilesFile.profili}
