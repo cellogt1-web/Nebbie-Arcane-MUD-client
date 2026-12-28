@@ -28,9 +28,12 @@
 
   $effect(() => {
     const measure = () => {
-      const r = probe.getBoundingClientRect();
-      if (r.width > 0) charW = r.width / 100;
-      if (r.height > 0) lineH = r.height;
+      // fork: offsetWidth/offsetHeight e non getBoundingClientRect, che con la scala
+      // dell'interfaccia (zoom) dà misure già scalate mentre clientWidth no: i caratteri per
+      // riga venivano contati in più e le righe lunghe si sovrapponevano alla successiva
+      // +1: offsetWidth è arrotondato all intero, meglio un carattere in meno che uno in più
+      if (probe.offsetWidth > 0) charW = (probe.offsetWidth + 1) / 100;
+      if (probe.offsetHeight > 0) lineH = probe.offsetHeight;
     };
     const size = () => {
       width = viewport.clientWidth;

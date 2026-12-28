@@ -145,3 +145,10 @@ File nuovi: `src/nebbie/cast/` (`cast.ts`, `predefiniti.json`, test),
 `src/ui/cast/CastEditor.svelte`. Agganci: `src/core/session.ts` (`expand`, `setCastFile`),
 `src/App.svelte`, `src/ui/panels/AutomationsPanel.svelte` (elenco dei nomi). Quattro test
 dell'autore usano la tabella originale senza carattere (`fromLegacyTable`).
+
+### Righe lunghe sovrapposte con la scala dell'interfaccia
+
+Con la scala diversa dal 100% (Impostazioni → Aspetto) le righe lunghe dell'output andavano a
+capo sopra la riga successiva: la larghezza dei caratteri veniva misurata già scalata, mentre
+quella della finestra no. Ora si misura senza la scala. Correzione per tutti, da proporre
+all'autore. File: `src/ui/Output.svelte`.
