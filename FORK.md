@@ -167,13 +167,27 @@ la barra.
 - **Combat**: nomi dalla parte tecnica del prompt (`@tank@mob@…`), condizioni da `( … / … )`,
   barre a 7 livelli (StatoPG.Condizioni). Il lag ha il posto e l'interruttore: arriverà con il
   Combat.
-- **Quadretti**: stato dalle lettere a posto fisso della parte tecnica (`[----S-T-D--]`);
-  tick residui dalla durata nota (sanc 3, fs 3) o da `att`, giù di 1 a ogni giro del tick (al
-  massimo uno ogni 5 s). Colori di TickSpellRidisegna: verde, giallo a 1, arancio a 0, rosso
-  scaduto, grigio mai lanciato.
+- **Quadretti** SA e FS: dal tracciamento degli incantesimi (sotto); colori di
+  TickSpellRidisegna: verde, giallo a 1 tick, arancio a 0, rosso scaduto, grigio mai lanciato.
 - **Dati del pg**: nome, classe, tank (`settank`), arma impugnata, hold per il monaco.
 - Formati del MUD in `src/nebbie/fascia/formati.json`.
 
 File nuovi: `src/nebbie/fascia/` (+ test), `src/ui/fascia/Fascia.svelte`. Agganci:
 `src/core/session.ts` (stato `fascia`, righe e prompt al motore, secondo del tick),
 `src/core/settings.ts` (`fascia`), `src/ui/SettingsDialog.svelte`, `src/App.svelte`.
+
+### Incantesimi dai messaggi del MUD (tuoi e sanc dei compagni)
+
+Porta del motore del DadoMud (Spell_On, Spell_Off, SpellAttivaConDurata, SpellSegnaScaduta,
+SpellTickDecremento): `src/nebbie/spelltrack/`.
+
+- **Lancio**: 49 messaggi di Spell_On con la durata al livello 51 (haste: 51 diviso il numero di
+  classi della variabile `classe`).
+- **Presto** e **fine**: Combat_FineIncantesimi (messaggi di scadenza del server, che non li
+  manda mai per un dispel).
+- **Dispel**: messaggi di magic2.cpp (sanc e fs su di te, sanc dei compagni), oppure lettera
+  sparita dal prompt senza messaggio di fine.
+- Le lettere del prompt confermano; `att` corregge i tick; il giro del tick li fa scendere.
+- **Compagni**: solo sanctuary (deciso il 29/12), dai messaggi "per la stanza" col nome:
+  servirà alla finestra Gruppo. Ogni evento (lancio, presto, fine, dispel) esce da
+  `onEvento`: servirà alla finestra Eventi.

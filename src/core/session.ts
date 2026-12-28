@@ -63,6 +63,7 @@ import { hasClass, NESSUNA, substitute, VarsStore } from '../nebbie/vars/vars';
 import { assist, cambiaArma, tiraArma, WEAPON_COMMANDS } from '../nebbie/weapons/weapons';
 import { defaultCastFile, expandCast, type CastFile } from '../nebbie/cast/cast';
 import { FasciaEngine, initialFascia, type FasciaState } from '../nebbie/fascia/fascia';
+import { SpellTracker } from '../nebbie/spelltrack/spellTracker';
 
 /** Stato mostrato dall'interfaccia. Nell'app è un oggetto `$state` di Svelte. */
 
@@ -2086,8 +2087,17 @@ export class Session {
 
   /** Fork: il motore della barra sotto (creato alla prima riga). */
   private fascia(): FasciaEngine {
-    this.fasciaEngine ??= new FasciaEngine(this.state.fascia);
+    // haste dura 51 tick diviso il numero di classi (variabile `classe`, es. CL/MK)
+    const classi = () =>
+      (this.vars.get('classe') ?? '').split('/').filter((c) => c.trim() && c !== NESSUNA).length ||
+      1;
+    this.fasciaEngine ??= new FasciaEngine(this.state.fascia, new SpellTracker(classi));
     return this.fasciaEngine;
+  }
+
+  /** Fork: incantesimi tuoi e dei compagni (sanc) dai messaggi del MUD. */
+  get spellTracker(): SpellTracker {
+    return this.fascia().spells;
   }
 
   /** Fork: il secondo del tick del DadoMud parte col collegamento. */

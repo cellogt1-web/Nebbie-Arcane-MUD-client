@@ -1,4 +1,5 @@
 import formati from './formati.json';
+import { SpellTracker } from '../spelltrack/spellTracker';
 
 /**
  * Motore della barra sotto (fork cellogt1-web, 29/12/2026): tick, combat e incantesimi
@@ -91,13 +92,15 @@ export class FasciaEngine {
   private readonly tecnica = re(formati.tecnica);
   private readonly condizioni = re(formati.condizioni);
   private ultimoGiro = 0;
-  /** Tick residui per incantesimo (lo spellSnapshot del DadoMud). */
-  private tic = new Map<string, number>();
 
   constructor(
     readonly state: FasciaState,
+    /** Incantesimi tuoi e dei compagni (dai messaggi del MUD). */
+    readonly spells: SpellTracker = new SpellTracker(),
     private readonly now: () => number = Date.now,
-  ) {}
+  ) {
+    spells.onChange = () => this.ridisegna();
+  }
 
   /** Un secondo in più (TickStep). */
   step(): void {
@@ -109,6 +112,7 @@ export class FasciaEngine {
 
   /** Una riga del MUD: una scadenza o un messaggio del meteo rimette il tick a 75. */
   line(text: string): void {
+    this.spells.line(text);
     if (this.resets.some((r) => r.test(text))) {
       this.state.tick = TICK_MAX;
       this.giro();
@@ -136,20 +140,14 @@ export class FasciaEngine {
     );
   }
 
-  /** `att`: i tick residui veri degli incantesimi tracciati. */
+  /** `att`: i tick residui veri dei tuoi incantesimi. */
   att(incantesimi: { nome: string; durata: number }[]): void {
-    const nuovi = new Map(incantesimi.map((s) => [s.nome.toLowerCase(), s.durata]));
-    for (const q of this.state.spell) {
-      const d = nuovi.get(q.chiave);
-      if (d !== undefined) this.tic.set(q.chiave, d);
-      else this.tic.delete(q.chiave);
-    }
-    this.ridisegna();
+    this.spells.att(incantesimi);
   }
 
   clear(): void {
     Object.assign(this.state, initialFascia());
-    this.tic.clear();
+    this.spells.clear();
   }
 
   private tecnicaDa(text: string): void {
@@ -162,24 +160,13 @@ export class FasciaEngine {
 
   /** Lettere a posto fisso (`[----S-T-D--]`): maiuscola attiva, minuscola vacilla, `-` no. */
   private slot(s: string): void {
-    for (const q of this.state.spell) {
-      const i = formati.slot.indexOf(q.chiave);
-      const ch = i >= 0 ? s[i] : undefined;
-      const attiva = !!ch && ch !== '-';
-      if (attiva) {
-        if (q.stato !== 'attiva' && !this.tic.has(q.chiave)) {
-          const nota = (formati.durataNota as Record<string, number>)[q.chiave];
-          if (nota !== undefined) this.tic.set(q.chiave, nota);
-        }
-        q.stato = 'attiva';
-        q.vacilla = ch !== ch.toUpperCase();
-      } else {
-        if (q.stato === 'attiva') q.stato = 'scaduta';
-        q.vacilla = false;
-        this.tic.delete(q.chiave);
-      }
-    }
-    this.ridisegna();
+    const lettere: Record<string, { attiva: boolean; vacilla: boolean }> = {};
+    formati.slot.forEach((nome, i) => {
+      const ch = s[i];
+      if (ch === undefined) return;
+      lettere[nome] = { attiva: ch !== '-', vacilla: ch !== '-' && ch !== ch.toUpperCase() };
+    });
+    this.spells.prompt(lettere);
   }
 
   /** Scatto del tick: i tick residui scendono (al massimo uno ogni 5 s). */
@@ -187,14 +174,22 @@ export class FasciaEngine {
     const t = this.now();
     if (t - this.ultimoGiro < GIRO_MIN_MS) return;
     this.ultimoGiro = t;
-    for (const [k, v] of this.tic) if (v > 0) this.tic.set(k, v - 1);
-    this.ridisegna();
+    this.spells.giro();
   }
 
+  /** Quadretti dai tuoi incantesimi; uno spento resta rosso (scaduto) fino al prossimo lancio. */
   private ridisegna(): void {
     for (const q of this.state.spell) {
-      const v = this.tic.get(q.chiave);
-      q.tic = v === undefined || v < 0 ? undefined : v;
+      const t = this.spells.get('', q.chiave);
+      if (t?.stato === 'attiva') {
+        q.stato = 'attiva';
+        q.tic = t.tic === undefined || t.tic < 0 ? undefined : t.tic;
+        q.vacilla = t.vacilla;
+      } else {
+        if (q.stato === 'attiva' || t?.stato === 'scaduta') q.stato = 'scaduta';
+        q.tic = undefined;
+        q.vacilla = false;
+      }
     }
   }
 }

@@ -8,7 +8,7 @@ const P_PACE =
 
 function engine() {
   let t = 100_000;
-  const e = new FasciaEngine(initialFascia(), () => t);
+  const e = new FasciaEngine(initialFascia(), undefined, () => t);
   return { e, s: e.state, adv: (ms: number) => (t += ms) };
 }
 
