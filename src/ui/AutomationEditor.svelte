@@ -1,4 +1,6 @@
 <script lang="ts">
+  import VarChips from './vars/VarChips.svelte';
+  import type { VarChip } from '../nebbie/vars/vars';
   import { AutomationEngine } from '../core/automation/engine';
   import {
     GLOBAL,
@@ -26,6 +28,7 @@
     onspells,
     onscripts,
     onvars,
+    vars = [],
   }: {
     file: AutomationFile;
     profiles: Profile[];
@@ -38,6 +41,8 @@
     onscripts?: () => void;
     /** Apre le variabili del personaggio (fork). */
     onvars?: () => void;
+    /** Variabili del personaggio per i pulsantini sotto i campi "Manda" (fork). */
+    vars?: VarChip[];
   } = $props();
 
   // svelte-ignore state_referenced_locally
@@ -283,6 +288,7 @@
                 placeholder="kill $1;bash $1"
               />
             </label>
+            <VarChips {vars} set={(t) => currentAlias && (currentAlias.azione = t)} />
           {:else if currentTrigger}
             <label>
               <span>Nome (compare nell'output quando manda comandi)</span>
@@ -305,6 +311,7 @@
               <span>Manda (vuoto = niente; con le regex <code>$1</code>… i pezzi catturati)</span>
               <input bind:value={currentTrigger.comando} spellcheck="false" />
             </label>
+            <VarChips {vars} set={(t) => currentTrigger && (currentTrigger.comando = t)} />
             <div class="row">
               <label>
                 <span>Colore della riga</span>

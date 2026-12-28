@@ -90,6 +90,19 @@
   let scriptsOpen = $state(false);
   /** Variabili del personaggio (fork: si apre dalla finestra Automazioni). */
   let varsOpen = $state(false);
+  /** Cresce quando cambiano le variabili: rinfresca i pulsantini nelle finestre aperte. */
+  let varsVersion = $state(0);
+  const varChips = $derived.by(() => {
+    void varsVersion;
+    return session.vars.chips();
+  });
+  {
+    const sessionHook = session.vars.onChange;
+    session.vars.onChange = (nome, valore) => {
+      sessionHook?.(nome, valore);
+      varsVersion++;
+    };
+  }
   session.vars.setIo({ read: readData, write: writeData });
 
   /** Dove compare {nome} in alias, trigger e pulsanti (per avvisare prima di rinominare o eliminare). */
@@ -564,6 +577,7 @@
 
 {#if buttonsOpen}
   <ButtonEditor
+    vars={varChips}
     file={buttonsFile}
     profiles={profilesFile.profili}
     onsave={(f) => {
@@ -718,6 +732,7 @@
     onspells={() => (spellsOpen = true)}
     onscripts={() => (scriptsOpen = true)}
     onvars={() => (varsOpen = true)}
+    vars={varChips}
     file={automation}
     profiles={profilesFile.profili}
     activeProfileId={selectedId}

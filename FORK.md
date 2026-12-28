@@ -62,7 +62,12 @@ passano come prima; `{pg}` resta del client originale).
   di tutti i personaggi seguono; alias/trigger/pulsanti che usano il nome vecchio vengono
   elencati da correggere a mano.
 
+- Pulsantini delle variabili sotto i campi comando (alias "Manda", trigger "Manda", pulsanti
+  "Comando"): un clic scrive `{nome}` dove c'è il cursore; passandoci sopra si vede il valore
+  del personaggio collegato.
+
 File nuovi: `src/nebbie/vars/` (`vars.ts` + test), `src/ui/vars/VarsEditor.svelte`,
+`src/ui/vars/VarChips.svelte`,
 `src/core/scripts/vars-worker.test.ts`. Agganci: `src/core/session.ts` (sostituzione,
 `set…`/`var`/`#var`), `src/core/scripts/scripts.ts` e `bootstrap.ts` (API script),
-`src/ui/AutomationEditor.svelte` (pulsante), `src/App.svelte` (caricamento e finestra).
+`src/ui/AutomationEditor.svelte` (pulsante e pulsantini), `src/ui/ButtonEditor.svelte`, `src/App.svelte` (caricamento e finestra).

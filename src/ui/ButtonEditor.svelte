@@ -1,4 +1,6 @@
 <script lang="ts">
+  import VarChips from './vars/VarChips.svelte';
+  import type { VarChip } from '../nebbie/vars/vars';
   import { GLOBAL } from '../core/automation/model';
   import {
     newButton,
@@ -16,11 +18,14 @@
     profiles,
     onsave,
     onclose,
+    vars = [],
   }: {
     file: ButtonsFile;
     profiles: Profile[];
     onsave: (file: ButtonsFile) => void;
     onclose: () => void;
+    /** Variabili del personaggio per i pulsantini sotto "Comando" (fork). */
+    vars?: VarChip[];
   } = $props();
 
   // svelte-ignore state_referenced_locally
@@ -96,6 +101,7 @@
             placeholder="get all.coin corp;get all.coin dust"
           />
         </label>
+        <VarChips {vars} set={(t) => current && (current.comando = t)} />
         <div class="row">
           <label>
             <span>Scorciatoia</span>

@@ -165,6 +165,13 @@ export function hasClass(classi: string | undefined, c: string): boolean {
     .some((x) => x === want);
 }
 
+/** Una variabile come pulsantino nei campi comando: nome, categoria e valore attuale. */
+export interface VarChip {
+  nome: string;
+  categoria: string;
+  valore: string;
+}
+
 export interface VarsIo {
   read(nome: string): Promise<string | null>;
   write(nome: string, contenuto: string): Promise<void>;
@@ -266,6 +273,12 @@ export class VarsStore {
         .catch((e) => this.onError?.(`variabile non salvata: ${String(e)}`));
     this.onChange?.(d.nome, this.get(d.nome) ?? '');
     return true;
+  }
+
+  /** Le variabili per i pulsantini dei campi comando, in ordine di elenco. */
+  chips(): VarChip[] {
+    const all = this.all();
+    return this.defs.map((d) => ({ nome: d.nome, categoria: d.categoria, valore: all[d.nome] }));
   }
 
   /** Impostata dal personaggio (non presa dal predefinito). */
