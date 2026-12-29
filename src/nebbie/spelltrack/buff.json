@@ -1,0 +1,328 @@
+{
+ "_nota": "Buff che un pg può avere addosso (fork, 29/12/2026), dai messaggi di scadenza del server; nomi come in att. Sigle modificabili per personaggio.",
+ "categorie": [
+  {
+   "nome": "Difese",
+   "incantesimi": [
+    {
+     "nome": "sanctuary",
+     "sigla": "SA"
+    },
+    {
+     "nome": "fireshield",
+     "sigla": "FS"
+    },
+    {
+     "nome": "mirror images",
+     "sigla": "MI"
+    },
+    {
+     "nome": "stone skin",
+     "sigla": "SS"
+    },
+    {
+     "nome": "armor",
+     "sigla": "AR"
+    },
+    {
+     "nome": "shield",
+     "sigla": "SH"
+    },
+    {
+     "nome": "barkskin",
+     "sigla": "BS"
+    },
+    {
+     "nome": "manashield",
+     "sigla": "MS"
+    },
+    {
+     "nome": "anti magic shell",
+     "sigla": "AMS"
+    },
+    {
+     "nome": "minor invulnerability",
+     "sigla": "MII"
+    },
+    {
+     "nome": "major invulnerability",
+     "sigla": "MAI"
+    },
+    {
+     "nome": "mind over matter",
+     "sigla": "MOM"
+    },
+    {
+     "nome": "mindblank",
+     "sigla": "MB"
+    },
+    {
+     "nome": "psi shield",
+     "sigla": "PSH"
+    },
+    {
+     "nome": "tower of iron will",
+     "sigla": "TIW"
+    }
+   ]
+  },
+  {
+   "nome": "Protezioni",
+   "incantesimi": [
+    {
+     "nome": "protection from evil",
+     "sigla": "PE"
+    },
+    {
+     "nome": "protection from evil group",
+     "sigla": "PEG"
+    },
+    {
+     "nome": "protection from drain",
+     "sigla": "PD"
+    },
+    {
+     "nome": "protection from fire",
+     "sigla": "PF"
+    },
+    {
+     "nome": "protection from cold",
+     "sigla": "PC"
+    },
+    {
+     "nome": "protection from electricity",
+     "sigla": "PEL"
+    },
+    {
+     "nome": "protection from energy",
+     "sigla": "PEN"
+    },
+    {
+     "nome": "protection fire breath",
+     "sigla": "BF"
+    },
+    {
+     "nome": "protection frost breath",
+     "sigla": "BG"
+    },
+    {
+     "nome": "protection electric breath",
+     "sigla": "BE"
+    },
+    {
+     "nome": "protection acid breath",
+     "sigla": "BA"
+    },
+    {
+     "nome": "protection gas breath",
+     "sigla": "BGS"
+    },
+    {
+     "nome": "protection from breath",
+     "sigla": "PB"
+    }
+   ]
+  },
+  {
+   "nome": "Potenziamenti",
+   "incantesimi": [
+    {
+     "nome": "aid",
+     "sigla": "AID"
+    },
+    {
+     "nome": "bless",
+     "sigla": "BL"
+    },
+    {
+     "nome": "blessing",
+     "sigla": "BLS"
+    },
+    {
+     "nome": "pray",
+     "sigla": "PR"
+    },
+    {
+     "nome": "strength",
+     "sigla": "STR"
+    },
+    {
+     "nome": "psionic strength",
+     "sigla": "PST"
+    },
+    {
+     "nome": "haste",
+     "sigla": "HA"
+    },
+    {
+     "nome": "intensify",
+     "sigla": "INT"
+    },
+    {
+     "nome": "adrenalize",
+     "sigla": "ADR"
+    },
+    {
+     "nome": "mind over body",
+     "sigla": "MOB"
+    }
+   ]
+  },
+  {
+   "nome": "Vista",
+   "incantesimi": [
+    {
+     "nome": "true sight",
+     "sigla": "TS"
+    },
+    {
+     "nome": "detect evil",
+     "sigla": "DE"
+    },
+    {
+     "nome": "detect invisibility",
+     "sigla": "DI"
+    },
+    {
+     "nome": "detect magic",
+     "sigla": "DM"
+    },
+    {
+     "nome": "detect poison",
+     "sigla": "DP"
+    },
+    {
+     "nome": "sense life",
+     "sigla": "SL"
+    },
+    {
+     "nome": "infravision",
+     "sigla": "INF"
+    },
+    {
+     "nome": "find traps",
+     "sigla": "FT"
+    },
+    {
+     "nome": "clairvoyance",
+     "sigla": "CL"
+    },
+    {
+     "nome": "wizardeye",
+     "sigla": "WE"
+    },
+    {
+     "nome": "psionic danger sense",
+     "sigla": "DS"
+    },
+    {
+     "nome": "esp",
+     "sigla": "ESP"
+    },
+    {
+     "nome": "comprehend languages",
+     "sigla": "CLA"
+    }
+   ]
+  },
+  {
+   "nome": "Movimento",
+   "incantesimi": [
+    {
+     "nome": "fly",
+     "sigla": "FLY"
+    },
+    {
+     "nome": "group fly",
+     "sigla": "GF"
+    },
+    {
+     "nome": "levitation",
+     "sigla": "LEV"
+    },
+    {
+     "nome": "water breath",
+     "sigla": "WB"
+    },
+    {
+     "nome": "travelling",
+     "sigla": "TRV"
+    },
+    {
+     "nome": "tree travel",
+     "sigla": "TT"
+    },
+    {
+     "nome": "swim",
+     "sigla": "SW"
+    },
+    {
+     "nome": "dragon ride",
+     "sigla": "DR"
+    },
+    {
+     "nome": "minor track",
+     "sigla": "MT"
+    },
+    {
+     "nome": "major track",
+     "sigla": "MJT"
+    }
+   ]
+  },
+  {
+   "nome": "Nascondersi",
+   "incantesimi": [
+    {
+     "nome": "invisibility",
+     "sigla": "INV"
+    },
+    {
+     "nome": "invis to animals",
+     "sigla": "IA"
+    },
+    {
+     "nome": "sneak",
+     "sigla": "SN"
+    },
+    {
+     "nome": "disguise",
+     "sigla": "DG"
+    },
+    {
+     "nome": "psychic impersonation",
+     "sigla": "PI"
+    },
+    {
+     "nome": "darkness",
+     "sigla": "DK"
+    },
+    {
+     "nome": "spy",
+     "sigla": "SPY"
+    }
+   ]
+  },
+  {
+   "nome": "Altro",
+   "incantesimi": [
+    {
+     "nome": "slow poison",
+     "sigla": "SP"
+    },
+    {
+     "nome": "polymorph self",
+     "sigla": "POL"
+    },
+    {
+     "nome": "change form",
+     "sigla": "CF"
+    },
+    {
+     "nome": "status quest",
+     "sigla": "QST"
+    }
+   ]
+  }
+ ]
+}

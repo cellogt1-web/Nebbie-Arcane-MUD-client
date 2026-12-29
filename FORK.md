@@ -191,3 +191,17 @@ SpellTickDecremento): `src/nebbie/spelltrack/`.
 - **Compagni**: solo sanctuary (deciso il 29/12), dai messaggi "per la stanza" col nome:
   servirà alla finestra Gruppo. Ogni evento (lancio, presto, fine, dispel) esce da
   `onEvento`: servirà alla finestra Eventi.
+
+### Incantesimi sotto le barre, per personaggio
+
+Impostazioni → Barra sotto → "Incantesimi nella barra…". Per ogni personaggio (file
+`barra_<profilo>.json`) e per ognuno dei 77 buff (`src/nebbie/spelltrack/buff.json`, divisi per
+categoria; SA e FS esclusi perché stanno accanto al tick): nascosto, fisso o temporaneo, e la
+sigla. Fissi prima, poi temporanei, nell'ordine dell'elenco.
+
+Colori (deciso il 29/12, valgono anche per SA e FS): verde da 2 tick, giallo a 1, arancio a 0,
+rosso alla scadenza per un tick; poi grigio (SA, FS e fissi) o sparito (temporanei). La stessa
+logica servirà alla finestra Effetti.
+
+I nomi dei messaggi di scadenza ora sono quelli di `att` (es. `protection from drain`, non
+`prot energy drain`), presi da spell_parser.cpp del server.

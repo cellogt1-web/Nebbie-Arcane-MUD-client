@@ -1,1374 +1,1374 @@
 {
-  "_nota": "Messaggi degli incantesimi (fork, 29/12/2026). 'lancio' io: tabella Spell_On del DadoMud (durata in tick al livello 51; null = calcolata, haste 51/classi). 'fine'/'presto': Combat_FineIncantesimi del DadoMud (spell_wear_off_msg del server r3.7.2: solo scadenza per tempo, mai dispel). 'altri': lancio e dispel di sanctuary e fireshield per la stanza e dispel su di te, da magic.cpp e magic2.cpp del server. Per i compagni si traccia solo sanctuary (deciso il 29/12).",
-  "lancio": [
-    {
-      "nome": "armor",
-      "re": "Senti scendere su di te una protezione Divina\\.",
-      "durata": 25
-    },
-    {
-      "nome": "bless",
-      "re": "Senti scendere su di te la benedizione Divina\\.",
-      "durata": 6
-    },
-    {
-      "nome": "detect evil",
-      "re": "I tuoi occhi brillano per un attimo di una luce bianca\\.",
-      "durata": 255
-    },
-    {
-      "nome": "detect invisibility",
-      "re": "I tuoi occhi brillano per un attimo di una luce gialla\\.",
-      "durata": 255
-    },
-    {
-      "nome": "detect magic",
-      "re": "I tuoi occhi brillano per un attimo di una luce blu\\.",
-      "durata": 255
-    },
-    {
-      "nome": "invisibility",
-      "re": "Svanisci\\.",
-      "durata": 22
-    },
-    {
-      "nome": "protection from evil",
-      "re": "Senti scendere su di te una protezione contro il Male!",
-      "durata": 24
-    },
-    {
-      "nome": "sanctuary",
-      "re": "Inizi a brillare di una luce Divina\\.",
-      "durata": 3
-    },
-    {
-      "nome": "strength",
-      "re": "Ti senti piu' forte!",
-      "durata": 102
-    },
-    {
-      "nome": "sense life",
-      "re": "Senti i tuoi sensi migliorare\\.",
-      "durata": 255
-    },
-    {
-      "nome": "infravision",
-      "re": "I tuoi occhi brillano di un alone rosso\\.",
-      "durata": 204
-    },
-    {
-      "nome": "water breath",
-      "re": "Senti di poter respirare come un pesce!",
-      "durata": 54
-    },
-    {
-      "nome": "fly",
-      "re": "Ti senti piu' leggero dell'aria!",
-      "durata": 54
-    },
-    {
-      "nome": "shield",
-      "re": "Vieni avvolto da un potente scudo magico\\.",
-      "durata": 59
-    },
-    {
-      "nome": "fireshield",
-      "re": "Inizi a brillare avvolto dalle fiamme di uno scudo di fuoco\\.",
-      "durata": 3
-    },
-    {
-      "nome": "fireshield",
-      "re": "Inizi a brillare avvolta dalle fiamme di uno scudo di fuoco\\.",
-      "durata": 3
-    },
-    {
-      "nome": "stone skin",
-      "re": "La tua pelle si tramuta in una sostanza simile alla roccia\\.",
-      "durata": 51
-    },
-    {
-      "nome": "true sight",
-      "re": "I tuoi occhi si illuminano d'argento\\.",
-      "durata": 102
-    },
-    {
-      "nome": "aid",
-      "re": "Ti senti meglio!",
-      "durata": 10
-    },
-    {
-      "nome": "travelling",
-      "re": "Ti senti pien. di piedi",
-      "durata": 51
-    },
-    {
-      "nome": "barkskin",
-      "re": "La tua pelle assume un aspetto ruvido e legnoso\\.",
-      "durata": 24
-    },
-    {
-      "nome": "find traps",
-      "re": "Inizi a percepire le trappole!",
-      "durata": 51
-    },
-    {
-      "nome": "haste",
-      "re": "Ti senti veloce\\.\\.\\.",
-      "durata": null
-    },
-    {
-      "nome": "mirror images",
-      "re": "Evochi delle immagini illusorie per confondere i nemici\\.",
-      "durata": 11
-    },
-    {
-      "nome": "darkness",
-      "re": "Evochi intorno a te il potere dell'oscurita'\\.",
-      "durata": 51
-    },
-    {
-      "nome": "minor invulnerability",
-      "re": "Evochi un piccolo globo di protezione attorno a te\\.",
-      "durata": 5
-    },
-    {
-      "nome": "major invulnerability",
-      "re": "Evochi un globo di protezione attorno a te\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection from drain",
-      "re": "Evochi uno scudo protettivo contro i Non-Morti\\.",
-      "durata": 3
-    },
-    {
-      "nome": "anti magic shell",
-      "re": "Crei uno scudo anti-magia attorno a te\\.",
-      "durata": 1
-    },
-    {
-      "nome": "adrenalize",
-      "re": "Ti sfiori appena la testa, l'adrenalina ti pervade!",
-      "durata": 5
-    },
-    {
-      "nome": "psi shield",
-      "re": "You errect a protective shield about your body\\.",
-      "durata": 51
-    },
-    {
-      "nome": "comprehend languages",
-      "re": "Tocchi le tue orecchie, ora riesci a comprende tutto quello che viene detto!",
-      "durata": 25
-    },
-    {
-      "nome": "protection from fire",
-      "re": "Evochi attorno a te uno scudo di protezione dal fuoco\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection from cold",
-      "re": "Evochi attorno a te uno scudo di protezione dal freddo\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection from energy",
-      "re": "Evochi attorno a te uno scudo di protezione dall'energia\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection from electricity",
-      "re": "Evochi attorno a te uno scudo di protezione dall'elettricita'\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection fire breath",
-      "re": "Evochi attorno a te uno scudo protettivo contro il soffio infuocato\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection frost breath",
-      "re": "Evochi attorno a te uno scudo protettivo contro il soffio ghiacciato\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection electric breath",
-      "re": "Evochi attorno a te uno scudo protettivo contro il soffio elettrico\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection acid breath",
-      "re": "Evochi attorno a te uno scudo protettivo contro il soffio acido\\.",
-      "durata": 5
-    },
-    {
-      "nome": "protection gas breath",
-      "re": "Evochi attorno a te uno scudo protettivo contro il soffio gassoso\\.",
-      "durata": 5
-    },
-    {
-      "nome": "wizardeye",
-      "re": "Evochi un occhio magico per esplorare i dintorni\\.",
-      "durata": 3
-    },
-    {
-      "nome": "clairvoyance",
-      "re": "Apri la tua mente e visualizzi i luoghi che hai intorno\\.",
-      "durata": 3
-    },
-    {
-      "nome": "psionic danger sense",
-      "re": "Apri la mente ai pericoli nascosti\\.",
-      "durata": 5
-    },
-    {
-      "nome": "levitation",
-      "re": "Ti sollevi da terra con il potere della mente",
-      "durata": 10
-    },
-    {
-      "nome": "tower of iron will",
-      "re": "Alzi una torre di metallo psichico intorno a te!",
-      "durata": 5
-    },
-    {
-      "nome": "mindblank",
-      "re": "Mischi i tuoi pensieri svuotando apparentemente la mente\\.",
-      "durata": 10
-    },
-    {
-      "nome": "manashield",
-      "re": "Vieni avvolto da un globo pulsante di energia\\.",
-      "durata": 4
-    },
-    {
-      "nome": "mind over matter",
-      "re": "La tua volonta' si solidifica in una barriera psichica\\.",
-      "durata": 4
-    }
-  ],
-  "fine": [
-    {
-      "nome": "armor",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua armatura magica si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "bless",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti svanire la benedizione Divina\\.\\s*$"
-    },
-    {
-      "nome": "blindness",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti svanire la tua cecita'\\.\\s*$"
-    },
-    {
-      "nome": "charm person",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Controlli di nuovo le tue azioni\\.\\s*$"
-    },
-    {
-      "nome": "chill touch",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti piu' forte adesso\\.\\s*$"
-    },
-    {
-      "nome": "curse",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti molto meglio\\.\\s*$"
-    },
-    {
-      "nome": "detect evil",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti svanire la tua percezione del Male\\.\\s*$"
-    },
-    {
-      "nome": "detect invisible",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non riesci piu' a vedere l'invisibile\\.\\s*$"
-    },
-    {
-      "nome": "detect magic",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non riesci piu' a sentire la presenza della magia\\.\\s*$"
-    },
-    {
-      "nome": "detect poison",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non riesci piu' a sentire la presenza dei veleni\\.\\s*$"
-    },
-    {
-      "nome": "invisible",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Torni visibile\\.\\s*$"
-    },
-    {
-      "nome": "poison",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Il veleno non scorre piu' nelle tue vene\\.\\s*$"
-    },
-    {
-      "nome": "protect from evil",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti svanire la protezione dal Male\\.\\s*$"
-    },
-    {
-      "nome": "sanctuary",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^L'aura bianca che ti circondava svanisce\\.\\s*$"
-    },
-    {
-      "nome": "sleep",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti riposat\\S*\\.\\s*$"
-    },
-    {
-      "nome": "strength",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non ti senti piu' cosi' forte\\.\\s*$"
-    },
-    {
-      "nome": "sense life",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua percezione delle forme di vita nascoste si affievolisce\\.\\s*$"
-    },
-    {
-      "nome": "sneak",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Smetti di muoverti silenziosamente\\.\\s*$"
-    },
-    {
-      "nome": "infravision",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Perdi l'orientamento non appena la tua capacita' di vedere al buio scompare\\.\\s*$"
-    },
-    {
-      "nome": "weakness",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti ritornare le tue forze\\.\\.\\.\\s*$"
-    },
-    {
-      "nome": "paralysis",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Lentamente ricominci a muoverti\\.\\s*$"
-    },
-    {
-      "nome": "water breath",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua capacita' di respirare sott'acqua svanisce\\.\\s*$"
-    },
-    {
-      "nome": "fly",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Torni dolcemente a terra, la tua capacita' di volare svanisce\\.\\s*$"
-    },
-    {
-      "nome": "shield",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Il tuo scudo magico si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "fireshield",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Lo scudo di fuoco che ti proteggeva si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "charm monster",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^L'incantesimo che ti legava a qualcuno si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "stone skin",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua pelle torna normale\\.\\s*$"
-    },
-    {
-      "nome": "true sight",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua visione torna normale\\.\\s*$"
-    },
-    {
-      "nome": "faerie fire",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^L'alone rosa luminoso intorno a te sparisce\\.\\s*$"
-    },
-    {
-      "nome": "poly self",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ritorni alla tua forma originale\\.\\s*$"
-    },
-    {
-      "nome": "fly group",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti piu' pesante, la tua capacita' di volare ti sta abbandonando\\.\\s*$"
-    },
-    {
-      "nome": "web",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Finalmente ti liberi dalle ragnatele\\.\\s*$"
-    },
-    {
-      "nome": "minor track",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Perdi la tua abilita' di seguire le tracce\\.\\s*$"
-    },
-    {
-      "nome": "major track",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua capacita' di seguire la tracce scompare\\.\\s*$"
-    },
-    {
-      "nome": "familiar",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi nuovamente evocare famigli\\.\\s*$"
-    },
-    {
-      "nome": "aid",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Perdi l'aiuto Divino\\.\\s*$"
-    },
-    {
-      "nome": "change form",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Torni alla tua forma originale\\.\\s*$"
-    },
-    {
-      "nome": "feeblemind",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti piu' intelligente\\.\\s*$"
-    },
-    {
-      "nome": "animal growth",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Le tue dimensioni tornano normali\\.\\s*$"
-    },
-    {
-      "nome": "creeping death",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti meglio, la terribile sensazione che avevi prima e' passata\\.\\s*$"
-    },
-    {
-      "nome": "animal sum 1",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi invocare di nuovo l'aiuto degli animali\\.\\s*$"
-    },
-    {
-      "nome": "fire servant",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi nuovamente evocare elementali\\.\\s*$"
-    },
-    {
-      "nome": "charm veggie",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^L'incantesimo che ti legava a qualcuno svanisce\\.\\s*$"
-    },
-    {
-      "nome": "tree travel",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non ti senti piu' in contatto con gli alberi come prima\\.\\s*$"
-    },
-    {
-      "nome": "travelling",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti svanire la capacita' di muoverti con meno fatica\\.\\s*$"
-    },
-    {
-      "nome": "animal friendship",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti meno in contatto con gli animali\\.\\s*$"
-    },
-    {
-      "nome": "invis to animals",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Torni visibile\\.\\.\\. almeno per gli animali\\.\\s*$"
-    },
-    {
-      "nome": "slow poison",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua resistenza al veleno scompare\\.\\s*$"
-    },
-    {
-      "nome": "entangle",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Sei libero di muoverti\\.\\s*$"
-    },
-    {
-      "nome": "snare",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non si piu' intrappolat\\S*!\\s*$"
-    },
-    {
-      "nome": "barkskin",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua pelle perde la consistenza della corteccia\\.\\s*$"
-    },
-    {
-      "nome": "heat stuff",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Il tuo equipaggiamento finalmente si raffredda!\\s*$"
-    },
-    {
-      "nome": "find traps",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non riesci piu' a vedere le trappole\\.\\s*$"
-    },
-    {
-      "nome": "haste",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti i tuoi movimenti rallentare!\\s*$"
-    },
-    {
-      "nome": "slow",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti che i tuoi movimenti riacquistano la loro velocita'!\\s*$"
-    },
-    {
-      "nome": "dust devil",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi evocare nuovamente demoni di sabbia\\.\\s*$"
-    },
-    {
-      "nome": "silence",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi parlare di nuovo\\.\\s*$"
-    },
-    {
-      "nome": "dragon ride",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Perdi l'affinita' con i draghi\\.\\s*$"
-    },
-    {
-      "nome": "mantra",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua mente ed il tuo corpo perdono la loro sincronia\\.\\s*$"
-    },
-    {
-      "nome": "first aid",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi medicarti di nuovo\\.\\s*$"
-    },
-    {
-      "nome": "quiv palm",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti le tue mani vibrare\\.\\.\\.\\s*$"
-    },
-    {
-      "nome": "spy",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi spiare di nuovo\\.\\s*$"
-    },
-    {
-      "nome": "swim",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi nuotare di nuovo\\.\\s*$"
-    },
-    {
-      "nome": "disguise",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi mascherarti nuovamente\\.\\s*$"
-    },
-    {
-      "nome": "mirror images",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua immagine illusoria svanisce\\.\\s*$"
-    },
-    {
-      "nome": "tspy",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi origliare di nuovo\\.\\s*$"
-    },
-    {
-      "nome": "prayer",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti in colpa sapendo che non hai piu' pregato\\.\\s*$"
-    },
-    {
-      "nome": "memorize",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Smetti di memorizzare e meditare\\.\\s*$"
-    },
-    {
-      "nome": "globe darkness",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Il globo di oscurita' intorno a te si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "globe minor inv",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^II globo protettivo attorno al tuo corpo si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "globe major inv",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Il globo protettivo attorno al tuo corpo brilla e si dissolve improvvisamente\\s*$"
-    },
-    {
-      "nome": "prot energy drain",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti meno protetto dal tocco dei Non-Morti\\.\\s*$"
-    },
-    {
-      "nome": "prot dragon breath",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti meno protetto dal soffio dei draghi\\.\\s*$"
-    },
-    {
-      "nome": "anti magic shell",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Lo scudo anti-magia intorno a te tremola e scompare\\.\\s*$"
-    },
-    {
-      "nome": "psionic blast",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Il tuo cervello si sta lentamente riprendendo\\.\\.\\.\\s*$"
-    },
-    {
-      "nome": "meditate",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti di aver meditato abbastanza\\.\\s*$"
-    },
-    {
-      "nome": "adrenalize",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La furia scompare lasciando il posto ad un senso di calma\\.\\s*$"
-    },
-    {
-      "nome": "blessing",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi invocare i tuoi Dei di nuovo\\.\\s*$"
-    },
-    {
-      "nome": "lay on hands",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Puoi curarti di nuovo\\.\\s*$"
-    },
-    {
-      "nome": "psi shield",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Lo scudo creato dalla tua mente tremola e svanisce\\.\\s*$"
-    },
-    {
-      "nome": "prot from evil group",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Ti senti meno protett\\S* dal Male\\.\\s*$"
-    },
-    {
-      "nome": "esp",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Smetti di ascoltare i pensieri degli altri\\.\\s*$"
-    },
-    {
-      "nome": "comp languages",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti che la tua capacita' di comprende gli altri linguaggi svanisce\\.\\s*$"
-    },
-    {
-      "nome": "prot fire",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dal fuoco svanisce\\.\\s*$"
-    },
-    {
-      "nome": "prot cold",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dal freddo svanisce\\.\\s*$"
-    },
-    {
-      "nome": "prot energy",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dall'energia svanisce\\.\\s*$"
-    },
-    {
-      "nome": "prot elec",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dall'elettricita' svanisce\\.\\s*$"
-    },
-    {
-      "nome": "prot breath fire",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dal soffio infuocato dei draghi si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "prot breath frost",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dal soffio gelido dei draghi si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "prot breath elec",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dal soffio elettrico dei draghi si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "prot breath acid",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dal soffio acido dei draghi si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "prot breath gas",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione dal soffio gassoso dei draghi si dissolve\\.\\s*$"
-    },
-    {
-      "nome": "wizardeye",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Il tuo occhio magico scompare con un sonoro \\*POP\\*!\\s*$"
-    },
-    {
-      "nome": "clairvoyance",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non riesci piu' a concentrare la tua mente sui luoghi che ti circondano\\.\\s*$"
-    },
-    {
-      "nome": "danger sense",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non riesci piu' a percepire i pericoli vicini\\.\\s*$"
-    },
-    {
-      "nome": "levitation",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Fluttui gentilmente a terra mentre il tuo potere di levitazione si esaurisce\\.\\s*$"
-    },
-    {
-      "nome": "psi strength",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti che la forza fisica generata dalla tua mente ti abbandona\\.\\s*$"
-    },
-    {
-      "nome": "mind over body",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Inizi ad avere fame e sete!\\s*$"
-    },
-    {
-      "nome": "tower iron will",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua volonta' non riesce piu' a proteggerti\\.\\s*$"
-    },
-    {
-      "nome": "mindblank",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Non riesci piu' a tenere sgombra la mente\\.\\s*$"
-    },
-    {
-      "nome": "psychic impersonation",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Torni ad essere te stess\\S*\\.\\s*$"
-    },
-    {
-      "nome": "intensify",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Le tue capacita' tornano normali mentre la tua mente rallenta\\.\\s*$"
-    },
-    {
-      "nome": "status quest",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Senti d'esser pront\\S* per una nuova missione\\.\\s*$"
-    },
-    {
-      "nome": "daimoku",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^Il tuo stato di ascesi ti fa sentire decisamente meglio!\\s*$"
-    },
-    {
-      "nome": "manashield",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua protezione magica scompare\\.\\s*$"
-    },
-    {
-      "nome": "mind over matter",
-      "tipo": "fine",
-      "chi": "io",
-      "re": "^La tua barriera psichica svanisce\\.\\s*$"
-    },
-    {
-      "nome": "sanctuary",
-      "tipo": "fine",
-      "chi": "stanza",
-      "re": "^L'aura bianca che avvolgeva il corpo di (.+?) si spegne\\.\\s*$"
-    },
-    {
-      "nome": "armor",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua armatura magica vacilla\\.\\s*$"
-    },
-    {
-      "nome": "charm person",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti sembra di tornare in te\\.\\s*$"
-    },
-    {
-      "nome": "chill touch",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti senti un po' piu' forte\\.\\s*$"
-    },
-    {
-      "nome": "invisible",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Torni visibile per un momento, poi scompari di nuovo\\.\\s*$"
-    },
-    {
-      "nome": "poison",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti sembra di stare meglio, gli effetti del veleno sono meno forti ora\\.\\s*$"
-    },
-    {
-      "nome": "sanctuary",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^L'aura bianca che ti circonda inizia a diventare meno intensa\\.\\s*$"
-    },
-    {
-      "nome": "strength",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti senti un po' piu' debole\\.\\s*$"
-    },
-    {
-      "nome": "infravision",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Cominci a perdere la tua capacita' di infravisione\\.\\s*$"
-    },
-    {
-      "nome": "weakness",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti sembra di sentirti un po' piu' forte\\.\\s*$"
-    },
-    {
-      "nome": "water breath",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Per un attimo fatichi a respirare, stai perdendo la capacita' di respirare sott'acqua\\.\\s*$"
-    },
-    {
-      "nome": "fly",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti senti un po' piu' pesante, stai perdendo la capacita' di volare\\.\\s*$"
-    },
-    {
-      "nome": "shield",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il tuo scudo magico tremola per un attimo\\.\\s*$"
-    },
-    {
-      "nome": "fireshield",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Lo scudo di fuoco che ti avvolge proteggendoti perde di intensita'\\.\\s*$"
-    },
-    {
-      "nome": "stone skin",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua pelle inizia a perdere la consistenza del granito\\.\\s*$"
-    },
-    {
-      "nome": "true sight",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^I tuoi occhi brillano per un attimo\\.\\s*$"
-    },
-    {
-      "nome": "faerie fire",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^L'alone rosa che ti circonda comincia a svanire\\.\\s*$"
-    },
-    {
-      "nome": "poly self",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Perdi per un attimo il controllo del tuo aspetto\\.\\s*$"
-    },
-    {
-      "nome": "fly group",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Hai per un attimo la sensazione di cadere nel vuoto\\.\\s*$"
-    },
-    {
-      "nome": "web",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Le ragnatele che ti avvolgono si stanno indebolendo\\.\\s*$"
-    },
-    {
-      "nome": "minor track",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Inizi a sentirti confus\\S*\\.\\s*$"
-    },
-    {
-      "nome": "aid",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Inizi a perdere l'aiuto divino\\.\\s*$"
-    },
-    {
-      "nome": "animal growth",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Hai come la sensazione di rimpicciolire\\.\\s*$"
-    },
-    {
-      "nome": "animal sum 1",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti senti meno in contatto con gli animali\\.\\s*$"
-    },
-    {
-      "nome": "tree travel",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti senti meno in contatto con gli alberi\\.\\s*$"
-    },
-    {
-      "nome": "travelling",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti senti meno agile per un attimo\\.\\s*$"
-    },
-    {
-      "nome": "invis to animals",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Inizi a tornare visibile agli animali\\.\\s*$"
-    },
-    {
-      "nome": "slow poison",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua resistenza al veleno diminuisce\\.\\s*$"
-    },
-    {
-      "nome": "entangle",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Senti i tuoi muscoli meno intorpiditi\\.\\s*$"
-    },
-    {
-      "nome": "snare",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Sei quasi riuscit\\S* a liberarti dalla trappola!\\s*$"
-    },
-    {
-      "nome": "barkskin",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua pelle sta perdendo la consistenza della corteccia\\.\\s*$"
-    },
-    {
-      "nome": "heat stuff",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua armatura si raffredda un po'\\.\\s*$"
-    },
-    {
-      "nome": "find traps",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Stai perdendo la tua capacita' di scovare le trappole\\.\\s*$"
-    },
-    {
-      "nome": "haste",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Sembra che il mondo stia diventando piu' veloce\\.\\s*$"
-    },
-    {
-      "nome": "slow",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Sembra che il mondo stia rallentando\\.\\s*$"
-    },
-    {
-      "nome": "mantra",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Fatichi a mantenere la concentrazione\\.\\s*$"
-    },
-    {
-      "nome": "quiv palm",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Una leggera vibrazione pervade le tue mani\\.\\s*$"
-    },
-    {
-      "nome": "mirror images",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua immagine illusoria vacilla per un attimo\\.\\s*$"
-    },
-    {
-      "nome": "tspy",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Le conversazioni della stanza si perdono in un mormorio indistinto\\.\\s*$"
-    },
-    {
-      "nome": "memorize",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Scorri le ultime pagine dell'incantesimo\\.\\s*$"
-    },
-    {
-      "nome": "globe darkness",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Senti svanire l'oscurita' che ti avvolge\\.\\s*$"
-    },
-    {
-      "nome": "globe minor inv",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il globo di protezione attorno a te emette un bagliore\\.\\s*$"
-    },
-    {
-      "nome": "globe major inv",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il globo di protezione attorno a te tremola per un secondo\\.\\s*$"
-    },
-    {
-      "nome": "prot energy drain",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Inizi a temere il tocco dei Non-Morti\\.\\s*$"
-    },
-    {
-      "nome": "prot dragon breath",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Inizi a temere il soffio dei draghi\\.\\s*$"
-    },
-    {
-      "nome": "anti magic shell",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Lo scudo anti-magia intorno a te emette qualche scintilla\\.\\s*$"
-    },
-    {
-      "nome": "psionic blast",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Cominci a riprenderti dal colpo di energia psionica\\.\\s*$"
-    },
-    {
-      "nome": "adrenalize",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Lentamente ti sembra di prendere il controllo\\.\\s*$"
-    },
-    {
-      "nome": "blessing",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Senti che i tuoi Dei ti stanno tornando a dare il loro favore\\.\\s*$"
-    },
-    {
-      "nome": "lay on hands",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti senti quasi pront\\S*\\.\\s*$"
-    },
-    {
-      "nome": "psi shield",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il tuo scudo psionico tremola per un attimo\\.\\s*$"
-    },
-    {
-      "nome": "prot from evil group",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua protezione dal Male sparisce per un momento\\.\\s*$"
-    },
-    {
-      "nome": "esp",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Cominci a perdere la capacita' di leggere il pensiero\\.\\s*$"
-    },
-    {
-      "nome": "comp languages",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Cominci a perdere la capacita' di comprendere i linguaggi\\.\\s*$"
-    },
-    {
-      "nome": "prot fire",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua protezione dal fuoco si indebolisce un attimo\\.\\s*$"
-    },
-    {
-      "nome": "prot cold",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua protezione dal freddo si indebolisce un attimo\\.\\s*$"
-    },
-    {
-      "nome": "prot energy",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua protezione dall'energia si indebolisce un attimo\\.\\s*$"
-    },
-    {
-      "nome": "prot elec",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua protezione dall'elettricita' si indebolisce per un attimo\\.\\s*$"
-    },
-    {
-      "nome": "prot breath fire",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il tuo globo di protezione dal soffio infuocato emette un bagliore ed inizia a pulsare\\.\\s*$"
-    },
-    {
-      "nome": "prot breath frost",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il tuo globo di protezione dal soffio gelido emette un bagliore ed inizia a pulsare\\.\\s*$"
-    },
-    {
-      "nome": "prot breath elec",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il tuo globo di protezione dal soffio elettrico emette un bagliore ed inizia a pulsare\\.\\s*$"
-    },
-    {
-      "nome": "prot breath acid",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il tuo globo di protezione dal soffio acido emette un bagliore ed inizia a pulsare\\.\\s*$"
-    },
-    {
-      "nome": "prot breath gas",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il tuo globo di protezione dal soffio gassoso emette un bagliore ed inizia a pulsare\\.\\s*$"
-    },
-    {
-      "nome": "wizardeye",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Perdi per un momento il controllo del tuo occhio magico\\.\\s*$"
-    },
-    {
-      "nome": "clairvoyance",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Ti sembra di perdere la concentrazione della mente sui luoghi che ti circondano\\.\\s*$"
-    },
-    {
-      "nome": "danger sense",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Inizi a perdere la percezione dei pericoli attorno a te\\.\\s*$"
-    },
-    {
-      "nome": "levitation",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Per un attimo hai la sensazione di cadere\\.\\s*$"
-    },
-    {
-      "nome": "psi strength",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Perdi il controllo dalla tua mente e ti senti piu' debole, ma la sensazione passa subito\\.\\s*$"
-    },
-    {
-      "nome": "tower iron will",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua volonta' vacilla\\.\\s*$"
-    },
-    {
-      "nome": "mindblank",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Per un attimo ti sembra di non riuscire piu' a tenere sgombra la mente\\.\\s*$"
-    },
-    {
-      "nome": "intensify",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua mente inizia a rallentare\\.\\.\\.\\s*$"
-    },
-    {
-      "nome": "status quest",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^Il Tempo per la tua missione e' agli sgoccioli!\\s*$"
-    },
-    {
-      "nome": "manashield",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La protezione magica attorno al tuo corpo scompare per un attimo\\.\\s*$"
-    },
-    {
-      "nome": "mind over matter",
-      "tipo": "presto",
-      "chi": "io",
-      "re": "^La tua barriera psichica vacilla\\.\\s*$"
-    },
-    {
-      "nome": "sanctuary",
-      "tipo": "presto",
-      "chi": "stanza",
-      "re": "^L'aura bianca intorno al corpo di (.+?) perde di intensita'\\.\\s*$"
-    }
-  ],
-  "altri": [
-    {
-      "nome": "sanctuary",
-      "tipo": "lancio",
-      "chi": "stanza",
-      "re": "^(.+?) viene avvolt[oa] da un alone di luce Divina\\.\\s*$"
-    },
-    {
-      "nome": "sanctuary",
-      "tipo": "dispel",
-      "chi": "io",
-      "re": "^Non ti senti piu' cosi' invulnerabile\\.\\s*$"
-    },
-    {
-      "nome": "sanctuary",
-      "tipo": "dispel",
-      "chi": "stanza",
-      "re": "^L'aura di luce Divina che avvolge (.+?) scompare\\.\\s*$"
-    },
-    {
-      "nome": "sanctuary",
-      "tipo": "dispel",
-      "chi": "stanza",
-      "re": "^La luce Divina che avvolgeva il corpo di (.+?) scompare\\.\\s*$"
-    },
-    {
-      "nome": "fireshield",
-      "tipo": "dispel",
-      "chi": "io",
-      "re": "^Senti svanire il tuo scudo di fuoco\\.\\s*$"
-    }
-  ],
-  "durataNota": {
-    "sanctuary": 3,
-    "fireshield": 3
+ "_nota": "Messaggi degli incantesimi (fork, 29/12/2026). 'lancio' io: tabella Spell_On del DadoMud (durata in tick al livello 51; null = calcolata, haste 51/classi). 'fine'/'presto': Combat_FineIncantesimi del DadoMud (spell_wear_off_msg del server r3.7.2: solo scadenza per tempo, mai dispel). 'altri': lancio e dispel di sanctuary e fireshield per la stanza e dispel su di te, da magic.cpp e magic2.cpp del server. Per i compagni si traccia solo sanctuary (deciso il 29/12). Nomi come in att (spell_parser.cpp), non quelli interni.",
+ "lancio": [
+  {
+   "nome": "armor",
+   "re": "Senti scendere su di te una protezione Divina\\.",
+   "durata": 25
+  },
+  {
+   "nome": "bless",
+   "re": "Senti scendere su di te la benedizione Divina\\.",
+   "durata": 6
+  },
+  {
+   "nome": "detect evil",
+   "re": "I tuoi occhi brillano per un attimo di una luce bianca\\.",
+   "durata": 255
+  },
+  {
+   "nome": "detect invisibility",
+   "re": "I tuoi occhi brillano per un attimo di una luce gialla\\.",
+   "durata": 255
+  },
+  {
+   "nome": "detect magic",
+   "re": "I tuoi occhi brillano per un attimo di una luce blu\\.",
+   "durata": 255
+  },
+  {
+   "nome": "invisibility",
+   "re": "Svanisci\\.",
+   "durata": 22
+  },
+  {
+   "nome": "protection from evil",
+   "re": "Senti scendere su di te una protezione contro il Male!",
+   "durata": 24
+  },
+  {
+   "nome": "sanctuary",
+   "re": "Inizi a brillare di una luce Divina\\.",
+   "durata": 3
+  },
+  {
+   "nome": "strength",
+   "re": "Ti senti piu' forte!",
+   "durata": 102
+  },
+  {
+   "nome": "sense life",
+   "re": "Senti i tuoi sensi migliorare\\.",
+   "durata": 255
+  },
+  {
+   "nome": "infravision",
+   "re": "I tuoi occhi brillano di un alone rosso\\.",
+   "durata": 204
+  },
+  {
+   "nome": "water breath",
+   "re": "Senti di poter respirare come un pesce!",
+   "durata": 54
+  },
+  {
+   "nome": "fly",
+   "re": "Ti senti piu' leggero dell'aria!",
+   "durata": 54
+  },
+  {
+   "nome": "shield",
+   "re": "Vieni avvolto da un potente scudo magico\\.",
+   "durata": 59
+  },
+  {
+   "nome": "fireshield",
+   "re": "Inizi a brillare avvolto dalle fiamme di uno scudo di fuoco\\.",
+   "durata": 3
+  },
+  {
+   "nome": "fireshield",
+   "re": "Inizi a brillare avvolta dalle fiamme di uno scudo di fuoco\\.",
+   "durata": 3
+  },
+  {
+   "nome": "stone skin",
+   "re": "La tua pelle si tramuta in una sostanza simile alla roccia\\.",
+   "durata": 51
+  },
+  {
+   "nome": "true sight",
+   "re": "I tuoi occhi si illuminano d'argento\\.",
+   "durata": 102
+  },
+  {
+   "nome": "aid",
+   "re": "Ti senti meglio!",
+   "durata": 10
+  },
+  {
+   "nome": "travelling",
+   "re": "Ti senti pien. di piedi",
+   "durata": 51
+  },
+  {
+   "nome": "barkskin",
+   "re": "La tua pelle assume un aspetto ruvido e legnoso\\.",
+   "durata": 24
+  },
+  {
+   "nome": "find traps",
+   "re": "Inizi a percepire le trappole!",
+   "durata": 51
+  },
+  {
+   "nome": "haste",
+   "re": "Ti senti veloce\\.\\.\\.",
+   "durata": null
+  },
+  {
+   "nome": "mirror images",
+   "re": "Evochi delle immagini illusorie per confondere i nemici\\.",
+   "durata": 11
+  },
+  {
+   "nome": "darkness",
+   "re": "Evochi intorno a te il potere dell'oscurita'\\.",
+   "durata": 51
+  },
+  {
+   "nome": "minor invulnerability",
+   "re": "Evochi un piccolo globo di protezione attorno a te\\.",
+   "durata": 5
+  },
+  {
+   "nome": "major invulnerability",
+   "re": "Evochi un globo di protezione attorno a te\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection from drain",
+   "re": "Evochi uno scudo protettivo contro i Non-Morti\\.",
+   "durata": 3
+  },
+  {
+   "nome": "anti magic shell",
+   "re": "Crei uno scudo anti-magia attorno a te\\.",
+   "durata": 1
+  },
+  {
+   "nome": "adrenalize",
+   "re": "Ti sfiori appena la testa, l'adrenalina ti pervade!",
+   "durata": 5
+  },
+  {
+   "nome": "psi shield",
+   "re": "You errect a protective shield about your body\\.",
+   "durata": 51
+  },
+  {
+   "nome": "comprehend languages",
+   "re": "Tocchi le tue orecchie, ora riesci a comprende tutto quello che viene detto!",
+   "durata": 25
+  },
+  {
+   "nome": "protection from fire",
+   "re": "Evochi attorno a te uno scudo di protezione dal fuoco\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection from cold",
+   "re": "Evochi attorno a te uno scudo di protezione dal freddo\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection from energy",
+   "re": "Evochi attorno a te uno scudo di protezione dall'energia\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection from electricity",
+   "re": "Evochi attorno a te uno scudo di protezione dall'elettricita'\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection fire breath",
+   "re": "Evochi attorno a te uno scudo protettivo contro il soffio infuocato\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection frost breath",
+   "re": "Evochi attorno a te uno scudo protettivo contro il soffio ghiacciato\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection electric breath",
+   "re": "Evochi attorno a te uno scudo protettivo contro il soffio elettrico\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection acid breath",
+   "re": "Evochi attorno a te uno scudo protettivo contro il soffio acido\\.",
+   "durata": 5
+  },
+  {
+   "nome": "protection gas breath",
+   "re": "Evochi attorno a te uno scudo protettivo contro il soffio gassoso\\.",
+   "durata": 5
+  },
+  {
+   "nome": "wizardeye",
+   "re": "Evochi un occhio magico per esplorare i dintorni\\.",
+   "durata": 3
+  },
+  {
+   "nome": "clairvoyance",
+   "re": "Apri la tua mente e visualizzi i luoghi che hai intorno\\.",
+   "durata": 3
+  },
+  {
+   "nome": "psionic danger sense",
+   "re": "Apri la mente ai pericoli nascosti\\.",
+   "durata": 5
+  },
+  {
+   "nome": "levitation",
+   "re": "Ti sollevi da terra con il potere della mente",
+   "durata": 10
+  },
+  {
+   "nome": "tower of iron will",
+   "re": "Alzi una torre di metallo psichico intorno a te!",
+   "durata": 5
+  },
+  {
+   "nome": "mindblank",
+   "re": "Mischi i tuoi pensieri svuotando apparentemente la mente\\.",
+   "durata": 10
+  },
+  {
+   "nome": "manashield",
+   "re": "Vieni avvolto da un globo pulsante di energia\\.",
+   "durata": 4
+  },
+  {
+   "nome": "mind over matter",
+   "re": "La tua volonta' si solidifica in una barriera psichica\\.",
+   "durata": 4
   }
+ ],
+ "fine": [
+  {
+   "nome": "armor",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua armatura magica si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "bless",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti svanire la benedizione Divina\\.\\s*$"
+  },
+  {
+   "nome": "blindness",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti svanire la tua cecita'\\.\\s*$"
+  },
+  {
+   "nome": "charm person",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Controlli di nuovo le tue azioni\\.\\s*$"
+  },
+  {
+   "nome": "chill touch",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti piu' forte adesso\\.\\s*$"
+  },
+  {
+   "nome": "curse",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti molto meglio\\.\\s*$"
+  },
+  {
+   "nome": "detect evil",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti svanire la tua percezione del Male\\.\\s*$"
+  },
+  {
+   "nome": "detect invisibility",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non riesci piu' a vedere l'invisibile\\.\\s*$"
+  },
+  {
+   "nome": "detect magic",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non riesci piu' a sentire la presenza della magia\\.\\s*$"
+  },
+  {
+   "nome": "detect poison",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non riesci piu' a sentire la presenza dei veleni\\.\\s*$"
+  },
+  {
+   "nome": "invisibility",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Torni visibile\\.\\s*$"
+  },
+  {
+   "nome": "poison",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Il veleno non scorre piu' nelle tue vene\\.\\s*$"
+  },
+  {
+   "nome": "protection from evil",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti svanire la protezione dal Male\\.\\s*$"
+  },
+  {
+   "nome": "sanctuary",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^L'aura bianca che ti circondava svanisce\\.\\s*$"
+  },
+  {
+   "nome": "sleep",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti riposat\\S*\\.\\s*$"
+  },
+  {
+   "nome": "strength",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non ti senti piu' cosi' forte\\.\\s*$"
+  },
+  {
+   "nome": "sense life",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua percezione delle forme di vita nascoste si affievolisce\\.\\s*$"
+  },
+  {
+   "nome": "sneak",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Smetti di muoverti silenziosamente\\.\\s*$"
+  },
+  {
+   "nome": "infravision",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Perdi l'orientamento non appena la tua capacita' di vedere al buio scompare\\.\\s*$"
+  },
+  {
+   "nome": "weakness",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti ritornare le tue forze\\.\\.\\.\\s*$"
+  },
+  {
+   "nome": "paralyze",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Lentamente ricominci a muoverti\\.\\s*$"
+  },
+  {
+   "nome": "water breath",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua capacita' di respirare sott'acqua svanisce\\.\\s*$"
+  },
+  {
+   "nome": "fly",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Torni dolcemente a terra, la tua capacita' di volare svanisce\\.\\s*$"
+  },
+  {
+   "nome": "shield",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Il tuo scudo magico si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "fireshield",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Lo scudo di fuoco che ti proteggeva si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "charm monster",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^L'incantesimo che ti legava a qualcuno si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "stone skin",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua pelle torna normale\\.\\s*$"
+  },
+  {
+   "nome": "true sight",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua visione torna normale\\.\\s*$"
+  },
+  {
+   "nome": "faerie fire",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^L'alone rosa luminoso intorno a te sparisce\\.\\s*$"
+  },
+  {
+   "nome": "polymorph self",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ritorni alla tua forma originale\\.\\s*$"
+  },
+  {
+   "nome": "group fly",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti piu' pesante, la tua capacita' di volare ti sta abbandonando\\.\\s*$"
+  },
+  {
+   "nome": "web",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Finalmente ti liberi dalle ragnatele\\.\\s*$"
+  },
+  {
+   "nome": "minor track",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Perdi la tua abilita' di seguire le tracce\\.\\s*$"
+  },
+  {
+   "nome": "major track",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua capacita' di seguire la tracce scompare\\.\\s*$"
+  },
+  {
+   "nome": "find familiar",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi nuovamente evocare famigli\\.\\s*$"
+  },
+  {
+   "nome": "aid",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Perdi l'aiuto Divino\\.\\s*$"
+  },
+  {
+   "nome": "change form",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Torni alla tua forma originale\\.\\s*$"
+  },
+  {
+   "nome": "feeblemind",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti piu' intelligente\\.\\s*$"
+  },
+  {
+   "nome": "animal growth",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Le tue dimensioni tornano normali\\.\\s*$"
+  },
+  {
+   "nome": "creeping death",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti meglio, la terribile sensazione che avevi prima e' passata\\.\\s*$"
+  },
+  {
+   "nome": "animal summon one",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi invocare di nuovo l'aiuto degli animali\\.\\s*$"
+  },
+  {
+   "nome": "fire servant",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi nuovamente evocare elementali\\.\\s*$"
+  },
+  {
+   "nome": "charm vegetable",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^L'incantesimo che ti legava a qualcuno svanisce\\.\\s*$"
+  },
+  {
+   "nome": "tree travel",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non ti senti piu' in contatto con gli alberi come prima\\.\\s*$"
+  },
+  {
+   "nome": "travelling",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti svanire la capacita' di muoverti con meno fatica\\.\\s*$"
+  },
+  {
+   "nome": "animal friendship",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti meno in contatto con gli animali\\.\\s*$"
+  },
+  {
+   "nome": "invis to animals",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Torni visibile\\.\\.\\. almeno per gli animali\\.\\s*$"
+  },
+  {
+   "nome": "slow poison",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua resistenza al veleno scompare\\.\\s*$"
+  },
+  {
+   "nome": "entangle",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Sei libero di muoverti\\.\\s*$"
+  },
+  {
+   "nome": "snare",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non si piu' intrappolat\\S*!\\s*$"
+  },
+  {
+   "nome": "barkskin",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua pelle perde la consistenza della corteccia\\.\\s*$"
+  },
+  {
+   "nome": "heat stuff",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Il tuo equipaggiamento finalmente si raffredda!\\s*$"
+  },
+  {
+   "nome": "find traps",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non riesci piu' a vedere le trappole\\.\\s*$"
+  },
+  {
+   "nome": "haste",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti i tuoi movimenti rallentare!\\s*$"
+  },
+  {
+   "nome": "slowness",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti che i tuoi movimenti riacquistano la loro velocita'!\\s*$"
+  },
+  {
+   "nome": "dust devil",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi evocare nuovamente demoni di sabbia\\.\\s*$"
+  },
+  {
+   "nome": "silence",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi parlare di nuovo\\.\\s*$"
+  },
+  {
+   "nome": "dragon ride",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Perdi l'affinita' con i draghi\\.\\s*$"
+  },
+  {
+   "nome": "mantra",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua mente ed il tuo corpo perdono la loro sincronia\\.\\s*$"
+  },
+  {
+   "nome": "first aid",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi medicarti di nuovo\\.\\s*$"
+  },
+  {
+   "nome": "quivering palm",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti le tue mani vibrare\\.\\.\\.\\s*$"
+  },
+  {
+   "nome": "spy",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi spiare di nuovo\\.\\s*$"
+  },
+  {
+   "nome": "swim",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi nuotare di nuovo\\.\\s*$"
+  },
+  {
+   "nome": "disguise",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi mascherarti nuovamente\\.\\s*$"
+  },
+  {
+   "nome": "mirror images",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua immagine illusoria svanisce\\.\\s*$"
+  },
+  {
+   "nome": "tspy",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi origliare di nuovo\\.\\s*$"
+  },
+  {
+   "nome": "pray",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti in colpa sapendo che non hai piu' pregato\\.\\s*$"
+  },
+  {
+   "nome": "memorizing",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Smetti di memorizzare e meditare\\.\\s*$"
+  },
+  {
+   "nome": "darkness",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Il globo di oscurita' intorno a te si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "minor invulnerability",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^II globo protettivo attorno al tuo corpo si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "major invulnerability",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Il globo protettivo attorno al tuo corpo brilla e si dissolve improvvisamente\\s*$"
+  },
+  {
+   "nome": "protection from drain",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti meno protetto dal tocco dei Non-Morti\\.\\s*$"
+  },
+  {
+   "nome": "protection from breath",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti meno protetto dal soffio dei draghi\\.\\s*$"
+  },
+  {
+   "nome": "anti magic shell",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Lo scudo anti-magia intorno a te tremola e scompare\\.\\s*$"
+  },
+  {
+   "nome": "psionic blast",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Il tuo cervello si sta lentamente riprendendo\\.\\.\\.\\s*$"
+  },
+  {
+   "nome": "meditate",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti di aver meditato abbastanza\\.\\s*$"
+  },
+  {
+   "nome": "adrenalize",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La furia scompare lasciando il posto ad un senso di calma\\.\\s*$"
+  },
+  {
+   "nome": "blessing",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi invocare i tuoi Dei di nuovo\\.\\s*$"
+  },
+  {
+   "nome": "lay on hands",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Puoi curarti di nuovo\\.\\s*$"
+  },
+  {
+   "nome": "psi shield",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Lo scudo creato dalla tua mente tremola e svanisce\\.\\s*$"
+  },
+  {
+   "nome": "protection from evil group",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Ti senti meno protett\\S* dal Male\\.\\s*$"
+  },
+  {
+   "nome": "esp",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Smetti di ascoltare i pensieri degli altri\\.\\s*$"
+  },
+  {
+   "nome": "comprehend languages",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti che la tua capacita' di comprende gli altri linguaggi svanisce\\.\\s*$"
+  },
+  {
+   "nome": "protection from fire",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dal fuoco svanisce\\.\\s*$"
+  },
+  {
+   "nome": "protection from cold",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dal freddo svanisce\\.\\s*$"
+  },
+  {
+   "nome": "protection from energy",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dall'energia svanisce\\.\\s*$"
+  },
+  {
+   "nome": "protection from electricity",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dall'elettricita' svanisce\\.\\s*$"
+  },
+  {
+   "nome": "protection fire breath",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dal soffio infuocato dei draghi si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "protection frost breath",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dal soffio gelido dei draghi si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "protection electric breath",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dal soffio elettrico dei draghi si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "protection acid breath",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dal soffio acido dei draghi si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "protection gas breath",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione dal soffio gassoso dei draghi si dissolve\\.\\s*$"
+  },
+  {
+   "nome": "wizardeye",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Il tuo occhio magico scompare con un sonoro \\*POP\\*!\\s*$"
+  },
+  {
+   "nome": "clairvoyance",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non riesci piu' a concentrare la tua mente sui luoghi che ti circondano\\.\\s*$"
+  },
+  {
+   "nome": "psionic danger sense",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non riesci piu' a percepire i pericoli vicini\\.\\s*$"
+  },
+  {
+   "nome": "levitation",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Fluttui gentilmente a terra mentre il tuo potere di levitazione si esaurisce\\.\\s*$"
+  },
+  {
+   "nome": "psionic strength",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti che la forza fisica generata dalla tua mente ti abbandona\\.\\s*$"
+  },
+  {
+   "nome": "mind over body",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Inizi ad avere fame e sete!\\s*$"
+  },
+  {
+   "nome": "tower of iron will",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua volonta' non riesce piu' a proteggerti\\.\\s*$"
+  },
+  {
+   "nome": "mindblank",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Non riesci piu' a tenere sgombra la mente\\.\\s*$"
+  },
+  {
+   "nome": "psychic impersonation",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Torni ad essere te stess\\S*\\.\\s*$"
+  },
+  {
+   "nome": "intensify",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Le tue capacita' tornano normali mentre la tua mente rallenta\\.\\s*$"
+  },
+  {
+   "nome": "status quest",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Senti d'esser pront\\S* per una nuova missione\\.\\s*$"
+  },
+  {
+   "nome": "daimoku",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^Il tuo stato di ascesi ti fa sentire decisamente meglio!\\s*$"
+  },
+  {
+   "nome": "manashield",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua protezione magica scompare\\.\\s*$"
+  },
+  {
+   "nome": "mind over matter",
+   "tipo": "fine",
+   "chi": "io",
+   "re": "^La tua barriera psichica svanisce\\.\\s*$"
+  },
+  {
+   "nome": "sanctuary",
+   "tipo": "fine",
+   "chi": "stanza",
+   "re": "^L'aura bianca che avvolgeva il corpo di (.+?) si spegne\\.\\s*$"
+  },
+  {
+   "nome": "armor",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua armatura magica vacilla\\.\\s*$"
+  },
+  {
+   "nome": "charm person",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti sembra di tornare in te\\.\\s*$"
+  },
+  {
+   "nome": "chill touch",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti senti un po' piu' forte\\.\\s*$"
+  },
+  {
+   "nome": "invisibility",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Torni visibile per un momento, poi scompari di nuovo\\.\\s*$"
+  },
+  {
+   "nome": "poison",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti sembra di stare meglio, gli effetti del veleno sono meno forti ora\\.\\s*$"
+  },
+  {
+   "nome": "sanctuary",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^L'aura bianca che ti circonda inizia a diventare meno intensa\\.\\s*$"
+  },
+  {
+   "nome": "strength",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti senti un po' piu' debole\\.\\s*$"
+  },
+  {
+   "nome": "infravision",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Cominci a perdere la tua capacita' di infravisione\\.\\s*$"
+  },
+  {
+   "nome": "weakness",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti sembra di sentirti un po' piu' forte\\.\\s*$"
+  },
+  {
+   "nome": "water breath",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Per un attimo fatichi a respirare, stai perdendo la capacita' di respirare sott'acqua\\.\\s*$"
+  },
+  {
+   "nome": "fly",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti senti un po' piu' pesante, stai perdendo la capacita' di volare\\.\\s*$"
+  },
+  {
+   "nome": "shield",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il tuo scudo magico tremola per un attimo\\.\\s*$"
+  },
+  {
+   "nome": "fireshield",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Lo scudo di fuoco che ti avvolge proteggendoti perde di intensita'\\.\\s*$"
+  },
+  {
+   "nome": "stone skin",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua pelle inizia a perdere la consistenza del granito\\.\\s*$"
+  },
+  {
+   "nome": "true sight",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^I tuoi occhi brillano per un attimo\\.\\s*$"
+  },
+  {
+   "nome": "faerie fire",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^L'alone rosa che ti circonda comincia a svanire\\.\\s*$"
+  },
+  {
+   "nome": "polymorph self",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Perdi per un attimo il controllo del tuo aspetto\\.\\s*$"
+  },
+  {
+   "nome": "group fly",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Hai per un attimo la sensazione di cadere nel vuoto\\.\\s*$"
+  },
+  {
+   "nome": "web",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Le ragnatele che ti avvolgono si stanno indebolendo\\.\\s*$"
+  },
+  {
+   "nome": "minor track",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Inizi a sentirti confus\\S*\\.\\s*$"
+  },
+  {
+   "nome": "aid",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Inizi a perdere l'aiuto divino\\.\\s*$"
+  },
+  {
+   "nome": "animal growth",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Hai come la sensazione di rimpicciolire\\.\\s*$"
+  },
+  {
+   "nome": "animal summon one",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti senti meno in contatto con gli animali\\.\\s*$"
+  },
+  {
+   "nome": "tree travel",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti senti meno in contatto con gli alberi\\.\\s*$"
+  },
+  {
+   "nome": "travelling",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti senti meno agile per un attimo\\.\\s*$"
+  },
+  {
+   "nome": "invis to animals",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Inizi a tornare visibile agli animali\\.\\s*$"
+  },
+  {
+   "nome": "slow poison",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua resistenza al veleno diminuisce\\.\\s*$"
+  },
+  {
+   "nome": "entangle",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Senti i tuoi muscoli meno intorpiditi\\.\\s*$"
+  },
+  {
+   "nome": "snare",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Sei quasi riuscit\\S* a liberarti dalla trappola!\\s*$"
+  },
+  {
+   "nome": "barkskin",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua pelle sta perdendo la consistenza della corteccia\\.\\s*$"
+  },
+  {
+   "nome": "heat stuff",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua armatura si raffredda un po'\\.\\s*$"
+  },
+  {
+   "nome": "find traps",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Stai perdendo la tua capacita' di scovare le trappole\\.\\s*$"
+  },
+  {
+   "nome": "haste",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Sembra che il mondo stia diventando piu' veloce\\.\\s*$"
+  },
+  {
+   "nome": "slowness",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Sembra che il mondo stia rallentando\\.\\s*$"
+  },
+  {
+   "nome": "mantra",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Fatichi a mantenere la concentrazione\\.\\s*$"
+  },
+  {
+   "nome": "quivering palm",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Una leggera vibrazione pervade le tue mani\\.\\s*$"
+  },
+  {
+   "nome": "mirror images",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua immagine illusoria vacilla per un attimo\\.\\s*$"
+  },
+  {
+   "nome": "tspy",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Le conversazioni della stanza si perdono in un mormorio indistinto\\.\\s*$"
+  },
+  {
+   "nome": "memorizing",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Scorri le ultime pagine dell'incantesimo\\.\\s*$"
+  },
+  {
+   "nome": "darkness",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Senti svanire l'oscurita' che ti avvolge\\.\\s*$"
+  },
+  {
+   "nome": "minor invulnerability",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il globo di protezione attorno a te emette un bagliore\\.\\s*$"
+  },
+  {
+   "nome": "major invulnerability",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il globo di protezione attorno a te tremola per un secondo\\.\\s*$"
+  },
+  {
+   "nome": "protection from drain",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Inizi a temere il tocco dei Non-Morti\\.\\s*$"
+  },
+  {
+   "nome": "protection from breath",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Inizi a temere il soffio dei draghi\\.\\s*$"
+  },
+  {
+   "nome": "anti magic shell",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Lo scudo anti-magia intorno a te emette qualche scintilla\\.\\s*$"
+  },
+  {
+   "nome": "psionic blast",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Cominci a riprenderti dal colpo di energia psionica\\.\\s*$"
+  },
+  {
+   "nome": "adrenalize",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Lentamente ti sembra di prendere il controllo\\.\\s*$"
+  },
+  {
+   "nome": "blessing",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Senti che i tuoi Dei ti stanno tornando a dare il loro favore\\.\\s*$"
+  },
+  {
+   "nome": "lay on hands",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti senti quasi pront\\S*\\.\\s*$"
+  },
+  {
+   "nome": "psi shield",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il tuo scudo psionico tremola per un attimo\\.\\s*$"
+  },
+  {
+   "nome": "protection from evil group",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua protezione dal Male sparisce per un momento\\.\\s*$"
+  },
+  {
+   "nome": "esp",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Cominci a perdere la capacita' di leggere il pensiero\\.\\s*$"
+  },
+  {
+   "nome": "comprehend languages",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Cominci a perdere la capacita' di comprendere i linguaggi\\.\\s*$"
+  },
+  {
+   "nome": "protection from fire",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua protezione dal fuoco si indebolisce un attimo\\.\\s*$"
+  },
+  {
+   "nome": "protection from cold",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua protezione dal freddo si indebolisce un attimo\\.\\s*$"
+  },
+  {
+   "nome": "protection from energy",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua protezione dall'energia si indebolisce un attimo\\.\\s*$"
+  },
+  {
+   "nome": "protection from electricity",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua protezione dall'elettricita' si indebolisce per un attimo\\.\\s*$"
+  },
+  {
+   "nome": "protection fire breath",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il tuo globo di protezione dal soffio infuocato emette un bagliore ed inizia a pulsare\\.\\s*$"
+  },
+  {
+   "nome": "protection frost breath",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il tuo globo di protezione dal soffio gelido emette un bagliore ed inizia a pulsare\\.\\s*$"
+  },
+  {
+   "nome": "protection electric breath",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il tuo globo di protezione dal soffio elettrico emette un bagliore ed inizia a pulsare\\.\\s*$"
+  },
+  {
+   "nome": "protection acid breath",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il tuo globo di protezione dal soffio acido emette un bagliore ed inizia a pulsare\\.\\s*$"
+  },
+  {
+   "nome": "protection gas breath",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il tuo globo di protezione dal soffio gassoso emette un bagliore ed inizia a pulsare\\.\\s*$"
+  },
+  {
+   "nome": "wizardeye",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Perdi per un momento il controllo del tuo occhio magico\\.\\s*$"
+  },
+  {
+   "nome": "clairvoyance",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Ti sembra di perdere la concentrazione della mente sui luoghi che ti circondano\\.\\s*$"
+  },
+  {
+   "nome": "psionic danger sense",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Inizi a perdere la percezione dei pericoli attorno a te\\.\\s*$"
+  },
+  {
+   "nome": "levitation",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Per un attimo hai la sensazione di cadere\\.\\s*$"
+  },
+  {
+   "nome": "psionic strength",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Perdi il controllo dalla tua mente e ti senti piu' debole, ma la sensazione passa subito\\.\\s*$"
+  },
+  {
+   "nome": "tower of iron will",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua volonta' vacilla\\.\\s*$"
+  },
+  {
+   "nome": "mindblank",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Per un attimo ti sembra di non riuscire piu' a tenere sgombra la mente\\.\\s*$"
+  },
+  {
+   "nome": "intensify",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua mente inizia a rallentare\\.\\.\\.\\s*$"
+  },
+  {
+   "nome": "status quest",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^Il Tempo per la tua missione e' agli sgoccioli!\\s*$"
+  },
+  {
+   "nome": "manashield",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La protezione magica attorno al tuo corpo scompare per un attimo\\.\\s*$"
+  },
+  {
+   "nome": "mind over matter",
+   "tipo": "presto",
+   "chi": "io",
+   "re": "^La tua barriera psichica vacilla\\.\\s*$"
+  },
+  {
+   "nome": "sanctuary",
+   "tipo": "presto",
+   "chi": "stanza",
+   "re": "^L'aura bianca intorno al corpo di (.+?) perde di intensita'\\.\\s*$"
+  }
+ ],
+ "altri": [
+  {
+   "nome": "sanctuary",
+   "tipo": "lancio",
+   "chi": "stanza",
+   "re": "^(.+?) viene avvolt[oa] da un alone di luce Divina\\.\\s*$"
+  },
+  {
+   "nome": "sanctuary",
+   "tipo": "dispel",
+   "chi": "io",
+   "re": "^Non ti senti piu' cosi' invulnerabile\\.\\s*$"
+  },
+  {
+   "nome": "sanctuary",
+   "tipo": "dispel",
+   "chi": "stanza",
+   "re": "^L'aura di luce Divina che avvolge (.+?) scompare\\.\\s*$"
+  },
+  {
+   "nome": "sanctuary",
+   "tipo": "dispel",
+   "chi": "stanza",
+   "re": "^La luce Divina che avvolgeva il corpo di (.+?) scompare\\.\\s*$"
+  },
+  {
+   "nome": "fireshield",
+   "tipo": "dispel",
+   "chi": "io",
+   "re": "^Senti svanire il tuo scudo di fuoco\\.\\s*$"
+  }
+ ],
+ "durataNota": {
+  "sanctuary": 3,
+  "fireshield": 3
+ }
 }

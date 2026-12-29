@@ -19,6 +19,7 @@
     ontest,
     onsave,
     onclose,
+    onbarra,
   }: {
     settings: Settings;
     /** Applica senza salvare (anteprima). */
@@ -26,6 +27,8 @@
     ontest: (k: AlertKind) => void;
     onsave: (s: Settings) => void;
     onclose: () => void;
+    /** Fork: apre "Incantesimi nella barra…". */
+    onbarra?: () => void;
   } = $props();
 
   // svelte-ignore state_referenced_locally
@@ -153,6 +156,7 @@
         <label class="inline"
           ><input type="checkbox" bind:checked={draft.fascia.info} /> Dati del pg</label
         >
+        {#if onbarra}<button onclick={onbarra}>Incantesimi nella barra…</button>{/if}
       </div>
     </section>
     <section>

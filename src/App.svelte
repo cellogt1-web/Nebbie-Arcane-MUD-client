@@ -55,6 +55,8 @@
   import { containerNames } from './nebbie/relics/reliquiario';
   import CastEditor from './ui/cast/CastEditor.svelte';
   import Fascia from './ui/fascia/Fascia.svelte';
+  import BarraSpellEditor from './ui/fascia/BarraSpellEditor.svelte';
+  import { barraName, parseBarra, serializeBarra } from './nebbie/fascia/barraSpell';
   import { parseCastFile, serializeCastFile, STORAGE_NAME as CAST_NAME } from './nebbie/cast/cast';
   import ScriptsEditor from './ui/ScriptsEditor.svelte';
   import VarsEditor from './ui/vars/VarsEditor.svelte';
@@ -105,6 +107,16 @@
   let varsOpen = $state(false);
   /** Tasti (fork: si aprono dalla finestra Automazioni). */
   let keysOpen = $state(false);
+  /** Incantesimi nella barra sotto, per personaggio (fork). */
+  let barraOpen = $state(false);
+  const loadBarra = async (pid: string) => parseBarra(await readData(barraName(pid)));
+  $effect(() => {
+    const pid = selectedId;
+    if (!pid) return;
+    loadBarra(pid)
+      .then((f) => session.setBarraSpell(f))
+      .catch((e) => session.error(`Incantesimi della barra non letti: ${errorMessage(e)}`));
+  });
   let keysFile = $state<KeysFile>(emptyKeys());
   let keysReadFailed = false;
   const activeKeys = $derived(keysFor(keysFile, selectedId));
@@ -550,6 +562,7 @@
       scriptsOpen ||
       varsOpen ||
       keysOpen ||
+      barraOpen ||
       relicImportOpen;
     // fork: tasti (finestra Tasti…), prima delle scorciatoie dei pulsanti
     const combo = modal ? null : comboOf(e);
@@ -676,6 +689,24 @@
   />
 {/if}
 
+{#if barraOpen}
+  <BarraSpellEditor
+    profiles={profilesFile.profili}
+    activeProfileId={selectedId}
+    load={loadBarra}
+    onsave={(files) => {
+      for (const [pid, f] of Object.entries(files)) {
+        writeData(barraName(pid), serializeBarra(f)).catch((e) =>
+          session.error(`Incantesimi della barra non salvati: ${errorMessage(e)}`),
+        );
+        if (pid === selectedId) session.setBarraSpell(f);
+      }
+      barraOpen = false;
+    }}
+    onclose={() => (barraOpen = false)}
+  />
+{/if}
+
 {#if keysOpen}
   <KeysEditor
     file={keysFile}
@@ -756,6 +787,7 @@
     {settings}
     onpreview={applySettings}
     ontest={(k) => alerter.play(k)}
+    onbarra={() => (barraOpen = true)}
     onsave={(s) => {
       if (s.reliquiario !== settings.reliquiario) void session.relics.setFolder(s.reliquiario);
       settings = s;

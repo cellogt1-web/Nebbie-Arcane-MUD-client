@@ -64,6 +64,7 @@ import { assist, cambiaArma, tiraArma, WEAPON_COMMANDS } from '../nebbie/weapons
 import { defaultCastFile, expandCast, type CastFile } from '../nebbie/cast/cast';
 import { FasciaEngine, initialFascia, type FasciaState } from '../nebbie/fascia/fascia';
 import { SpellTracker } from '../nebbie/spelltrack/spellTracker';
+import type { BarraFile } from '../nebbie/fascia/barraSpell';
 
 /** Stato mostrato dall'interfaccia. Nell'app è un oggetto `$state` di Svelte. */
 
@@ -2093,6 +2094,11 @@ export class Session {
       1;
     this.fasciaEngine ??= new FasciaEngine(this.state.fascia, new SpellTracker(classi));
     return this.fasciaEngine;
+  }
+
+  /** Fork: incantesimi sotto le barre per il personaggio collegato. */
+  setBarraSpell(f: BarraFile): void {
+    this.fascia().setBarra(f);
   }
 
   /** Fork: incantesimi tuoi e dei compagni (sanc) dai messaggi del MUD. */

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FasciaEngine, initialFascia, spellColore, tickColore } from './fascia';
+import { parseBarra } from './barraSpell';
 
 const P_COMBAT =
   'Pandora |PF: 780/867||MA: 836/851||MV: 231/268| ( graffiata / ferito ) [STD] -668.895.442 @Pandora@drago@11.051.402@63.650.000@1.068.895.442@[----S-T-D--]@';
@@ -58,5 +59,34 @@ describe('barra sotto (fork, dal DadoMud)', () => {
     e.att([{ nome: 'fireshield', durata: 1 }]);
     expect(fs.tic).toBe(1);
     expect(spellColore(fs)).toBe('giallo');
+  });
+
+  it('sotto le barre: fisso sempre (grigio), temporaneo al lancio; rosso un tick, poi grigio o via', () => {
+    const { e, s, adv } = engine();
+    e.setBarra(
+      parseBarra(
+        JSON.stringify({
+          voci: [
+            { nome: 'armor', modo: 'fisso', sigla: 'AR' },
+            { nome: 'true sight', modo: 'temporaneo', sigla: 'TS' },
+          ],
+        }),
+      ),
+    );
+    expect(s.barra.map((q) => [q.corto, spellColore(q)])).toEqual([['AR', 'grigio']]);
+    e.line("I tuoi occhi si illuminano d'argento.");
+    e.line('Senti scendere su di te una protezione Divina.');
+    expect(s.barra.map((q) => [q.corto, spellColore(q), q.tic])).toEqual([
+      ['AR', 'verde', 25],
+      ['TS', 'verde', 102],
+    ]);
+    e.line('La tua armatura magica si dissolve.');
+    expect(spellColore(s.barra[0])).toBe('rosso');
+    adv(10_000);
+    e.line("Il sole e' esattamente sopra di te.");
+    expect(s.barra.map((q) => [q.corto, spellColore(q)])).toEqual([
+      ['AR', 'grigio'],
+      ['TS', 'verde'],
+    ]);
   });
 });

@@ -53,6 +53,15 @@
       </div>
     {/if}
     <Bars vitals={state.vitals} oro={state.oro} />
+    {#if opts.incantesimi && f.barra.length}
+      <div class="barra">
+        {#each f.barra as q (q.chiave)}
+          <span class="q mini {spellColore(q)}" title={q.chiave}
+            >{q.corto}{#if q.stato === 'attiva' && q.tic !== undefined}<b>{q.tic}</b>{/if}</span
+          >
+        {/each}
+      </div>
+    {/if}
     {#if opts.info}
       <div class="info">{infoParts.join(' · ') || '—'}</div>
     {/if}
@@ -236,5 +245,16 @@
   }
   .tick.rosso span {
     color: rgb(220, 0, 0);
+  }
+  .barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 12px 3px;
+  }
+  .q.mini {
+    min-width: 0;
+    padding: 0 5px;
+    font-size: 11px;
   }
 </style>

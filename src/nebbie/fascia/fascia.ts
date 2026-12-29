@@ -1,5 +1,6 @@
 import formati from './formati.json';
 import { SpellTracker } from '../spelltrack/spellTracker';
+import { defaultBarra, visibili, type BarraFile } from './barraSpell';
 
 /**
  * Motore della barra sotto (fork cellogt1-web, 29/12/2026): tick, combat e incantesimi
@@ -41,7 +42,10 @@ export interface FasciaState {
   mob: Combattente;
   /** C'è un combattimento (tank o mob nel prompt). */
   combat: boolean;
+  /** SA e FS, accanto al tick (sempre visibili). */
   spell: SpellQuadretto[];
+  /** Incantesimi sotto le barre (scelti per personaggio: fissi e temporanei). */
+  barra: SpellQuadretto[];
 }
 
 /** Incantesimi nei quadretti, dall'alto (deciso il 29/12: prima il sanc, poi il fs). */
@@ -57,6 +61,7 @@ export function initialFascia(): FasciaState {
     mob: {},
     combat: false,
     spell: QUADRETTI.map((q) => ({ ...q, stato: 'mai', vacilla: false })),
+    barra: [],
   };
 }
 
@@ -92,6 +97,7 @@ export class FasciaEngine {
   private readonly tecnica = re(formati.tecnica);
   private readonly condizioni = re(formati.condizioni);
   private ultimoGiro = 0;
+  private barraCfg: BarraFile = defaultBarra();
 
   constructor(
     readonly state: FasciaState,
@@ -112,11 +118,13 @@ export class FasciaEngine {
 
   /** Una riga del MUD: una scadenza o un messaggio del meteo rimette il tick a 75. */
   line(text: string): void {
-    this.spells.line(text);
+    // prima il giro del tick, poi la scadenza: un incantesimo finito su questo scatto resta
+    // rosso fino allo scatto dopo
     if (this.resets.some((r) => r.test(text))) {
       this.state.tick = TICK_MAX;
       this.giro();
     }
+    this.spells.line(text);
     // la parte tecnica del prompt (e le condizioni) può arrivare come testo dopo il prompt,
     // se la regex del profilo si ferma prima
     if (this.tecnica.test(text)) this.prompt(text);
@@ -150,6 +158,12 @@ export class FasciaEngine {
     this.spells.clear();
   }
 
+  /** Incantesimi sotto le barre per il personaggio collegato. */
+  setBarra(f: BarraFile): void {
+    this.barraCfg = f;
+    this.ridisegna();
+  }
+
   private tecnicaDa(text: string): void {
     const t = this.tecnica.exec(text)?.groups;
     if (!t) return;
@@ -177,20 +191,33 @@ export class FasciaEngine {
     this.spells.giro();
   }
 
-  /** Quadretti dai tuoi incantesimi; uno spento resta rosso (scaduto) fino al prossimo lancio. */
+  /**
+   * Quadretti dai tuoi incantesimi (deciso il 29/12): verde da 2 tick, giallo a 1, arancio a 0,
+   * rosso alla scadenza per un tick, poi grigio (SA, FS e fissi) o sparito (temporanei).
+   */
   private ridisegna(): void {
-    for (const q of this.state.spell) {
-      const t = this.spells.get('', q.chiave);
-      if (t?.stato === 'attiva') {
-        q.stato = 'attiva';
-        q.tic = t.tic === undefined || t.tic < 0 ? undefined : t.tic;
-        q.vacilla = t.vacilla;
-      } else {
-        if (q.stato === 'attiva' || t?.stato === 'scaduta') q.stato = 'scaduta';
-        q.tic = undefined;
-        q.vacilla = false;
-      }
+    for (const q of this.state.spell) this.aggiorna(q);
+    const barra: SpellQuadretto[] = [];
+    for (const v of visibili(this.barraCfg)) {
+      const old = this.state.barra.find((q) => q.chiave === v.nome);
+      const q: SpellQuadretto = old ?? {
+        chiave: v.nome,
+        corto: v.sigla,
+        stato: 'mai',
+        vacilla: false,
+      };
+      q.corto = v.sigla;
+      this.aggiorna(q);
+      if (v.modo === 'fisso' || q.stato !== 'mai') barra.push(q);
     }
+    this.state.barra = barra;
+  }
+
+  private aggiorna(q: SpellQuadretto): void {
+    const t = this.spells.get('', q.chiave);
+    q.stato = t?.stato ?? 'mai';
+    q.tic = t?.stato === 'attiva' && t.tic !== undefined && t.tic >= 0 ? t.tic : undefined;
+    q.vacilla = t?.stato === 'attiva' && t.vacilla;
   }
 }
 
