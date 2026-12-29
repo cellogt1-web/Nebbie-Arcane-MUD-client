@@ -62,6 +62,7 @@ export function installFloatingDialogs(io: FloatingIo): () => void {
       inset: 'auto',
       margin: '0',
       boxSizing: 'border-box',
+      transform: 'none',
       maxWidth: 'none',
       maxHeight: 'none',
       left: `${c.x}px`,

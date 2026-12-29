@@ -222,3 +222,17 @@ bloccare il gioco" (acceso; vale dal prossimo avvio). Tutte le finestre `.dialog
 Non tocca i componenti: un MutationObserver riconosce le finestre quando si aprono
 (`src/ui/floating/floatingDialogs.ts`). Agganci: `src/App.svelte` (installazione e tasti),
 `src/core/settings.ts`, `src/ui/SettingsDialog.svelte`.
+
+### Setup…
+
+Pulsante "Setup…" nella barra in alto (accanto a Impostazioni…): una finestra con tutte le
+gestioni del fork, divise per argomento; gli interruttori valgono subito e si salvano da soli.
+
+- Personaggio: Variabili…, Incantesimi nella barra…
+- Comandi: Tasti…, Abbreviazioni incantesimi…, interruttore Armi e assist del DadoMud
+- Finestre nostre: Barra sotto (e cosa mostrare), pannello Comandi, finestre di setup libere
+- In arrivo: Combat, Gruppo, Eventi e suoni, Effetti
+
+Tolti da dove stavano: Variabili…, Tasti… e Abbreviazioni incantesimi… da Automazioni (resta
+Script…, dell'autore); Barra sotto, Comandi del DadoMud, pannello Comandi e finestre libere da
+Impostazioni. File: `src/ui/setup/SetupDialog.svelte`; agganci in `src/App.svelte`.

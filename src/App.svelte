@@ -55,6 +55,7 @@
   import { containerNames } from './nebbie/relics/reliquiario';
   import CastEditor from './ui/cast/CastEditor.svelte';
   import Fascia from './ui/fascia/Fascia.svelte';
+  import SetupDialog from './ui/setup/SetupDialog.svelte';
   import { inDialog, installFloatingDialogs } from './ui/floating/floatingDialogs';
   import BarraSpellEditor from './ui/fascia/BarraSpellEditor.svelte';
   import { barraName, parseBarra, serializeBarra } from './nebbie/fascia/barraSpell';
@@ -110,6 +111,8 @@
   let keysOpen = $state(false);
   /** Incantesimi nella barra sotto, per personaggio (fork). */
   let barraOpen = $state(false);
+  /** Setup del fork (tutte le nostre gestioni). */
+  let setupOpen = $state(false);
   const loadBarra = async (pid: string) => parseBarra(await readData(barraName(pid)));
   $effect(() => {
     const pid = selectedId;
@@ -578,6 +581,7 @@
         varsOpen ||
         keysOpen ||
         barraOpen ||
+        setupOpen ||
         relicImportOpen;
     // fork: tasti (finestra Tasti…), prima delle scorciatoie dei pulsanti
     const combo = modal ? null : comboOf(e);
@@ -628,6 +632,10 @@
     <LayoutMenu {dock} {layouts} {openIds} />
     <button onclick={() => (automationOpen = true)}>Automazioni…</button>
     <button onclick={() => (settingsOpen = true)}>Impostazioni…</button>
+    <button
+      onclick={() => (setupOpen = true)}
+      title="Le nostre gestioni: variabili, tasti, barra sotto…">Setup…</button
+    >
   </ConnectionBar>
   <GroupToggles
     groups={automation.gruppi}
@@ -797,12 +805,27 @@
   />
 {/if}
 
+{#if setupOpen}
+  <SetupDialog
+    {settings}
+    onchange={(s) => {
+      settings = s;
+      applySettings(s);
+      saveSettings(s).catch((e) => session.error(`Impostazioni non salvate: ${errorMessage(e)}`));
+    }}
+    onvars={() => (varsOpen = true)}
+    onbarra={() => (barraOpen = true)}
+    onkeys={() => (keysOpen = true)}
+    oncast={() => (spellsOpen = true)}
+    onclose={() => (setupOpen = false)}
+  />
+{/if}
+
 {#if settingsOpen}
   <SettingsDialog
     {settings}
     onpreview={applySettings}
     ontest={(k) => alerter.play(k)}
-    onbarra={() => (barraOpen = true)}
     onsave={(s) => {
       if (s.reliquiario !== settings.reliquiario) void session.relics.setFolder(s.reliquiario);
       settings = s;
@@ -855,10 +878,7 @@
 
 {#if automationOpen}
   <AutomationEditor
-    onspells={() => (spellsOpen = true)}
     onscripts={() => (scriptsOpen = true)}
-    onvars={() => (varsOpen = true)}
-    onkeys={() => (keysOpen = true)}
     vars={varChips}
     file={automation}
     profiles={profilesFile.profili}

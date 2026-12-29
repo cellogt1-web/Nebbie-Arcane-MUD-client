@@ -19,7 +19,6 @@
     ontest,
     onsave,
     onclose,
-    onbarra,
   }: {
     settings: Settings;
     /** Applica senza salvare (anteprima). */
@@ -27,8 +26,6 @@
     ontest: (k: AlertKind) => void;
     onsave: (s: Settings) => void;
     onclose: () => void;
-    /** Fork: apre "Incantesimi nella barra…". */
-    onbarra?: () => void;
   } = $props();
 
   // svelte-ignore state_referenced_locally
@@ -92,14 +89,6 @@
         <input type="range" min="70" max="160" step="5" bind:value={draft.scala} />
         <span class="val">{draft.scala}%</span></label
       >
-      <label class="inline"
-        ><input type="checkbox" bind:checked={draft.comandiPannello} /> Barre e riga di input nel pannello
-        "Comandi" sotto l'Output (largo come l'Output)</label
-      >
-      <label class="inline"
-        ><input type="checkbox" bind:checked={draft.finestreLibere} /> Finestre di setup spostabili e
-        ridimensionabili, senza bloccare il gioco (vale dal prossimo avvio)</label
-      >
     </section>
     <section>
       <h3>Avvisi</h3>
@@ -133,42 +122,6 @@
           {/each}
         </tbody>
       </table>
-    </section>
-    <section>
-      <h3>Barra sotto</h3>
-      <label class="inline"
-        ><input type="checkbox" bind:checked={draft.fascia.attiva} /> Barra come il DadoMud: combat, barre,
-        dati del pg, incantesimi e tick (al posto delle barre normali)</label
-      >
-      <div class="fascia-opts" class:off={!draft.fascia.attiva}>
-        <label class="inline"
-          ><input type="checkbox" bind:checked={draft.fascia.combat} /> Combat</label
-        >
-        <label class="inline"><input type="checkbox" bind:checked={draft.fascia.nomi} /> Nomi</label
-        >
-        <label class="inline"
-          ><input type="checkbox" bind:checked={draft.fascia.condizione} /> Condizione scritta</label
-        >
-        <label class="inline" title="Arriverà con il Combat"
-          ><input type="checkbox" bind:checked={draft.fascia.lag} /> Lag (in arrivo)</label
-        >
-        <label class="inline"
-          ><input type="checkbox" bind:checked={draft.fascia.incantesimi} /> Incantesimi</label
-        >
-        <label class="inline"><input type="checkbox" bind:checked={draft.fascia.tick} /> Tick</label
-        >
-        <label class="inline"
-          ><input type="checkbox" bind:checked={draft.fascia.info} /> Dati del pg</label
-        >
-        {#if onbarra}<button onclick={onbarra}>Incantesimi nella barra…</button>{/if}
-      </div>
-    </section>
-    <section>
-      <h3>Comandi del DadoMud</h3>
-      <label class="inline"
-        ><input type="checkbox" bind:checked={draft.armiDadoMud} /> Armi e assist: cslash, cblunt, cpierce,
-        ccause, cdig, ccut, tira, assib, assik, assid, assidis, assibd (usano le Variabili)</label
-      >
     </section>
     <section>
       <h3>Reliquiario</h3>
@@ -311,15 +264,5 @@
   .path {
     flex: 1;
     min-width: 0;
-  }
-  .fascia-opts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    margin-top: 6px;
-    padding-left: 24px;
-  }
-  .fascia-opts.off {
-    opacity: 0.5;
   }
 </style>
