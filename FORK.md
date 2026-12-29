@@ -205,3 +205,20 @@ logica servirà alla finestra Effetti.
 
 I nomi dei messaggi di scadenza ora sono quelli di `att` (es. `protection from drain`, non
 `prot energy drain`), presi da spell_parser.cpp del server.
+
+### Finestre di setup libere
+
+Interruttore: Impostazioni → Aspetto → "Finestre di setup spostabili e ridimensionabili, senza
+bloccare il gioco" (acceso; vale dal prossimo avvio). Tutte le finestre `.dialog` con una
+`<header>` (Profili, Automazioni, Impostazioni, Pulsanti, Variabili, Tasti, Incantesimi…):
+
+- si spostano trascinando il titolo e si ridimensionano dalla maniglia in basso a destra;
+- restano tutte dentro la finestra del client;
+- ricordano posizione e dimensione (`finestre.json`); doppio clic sul titolo: com'erano;
+- niente sfondo scuro: si continua a scrivere, i tasti e le scorciatoie funzionano (tranne
+  quando si scrive dentro una finestra); se ne possono tenere aperte più di una, quella
+  cliccata va davanti.
+
+Non tocca i componenti: un MutationObserver riconosce le finestre quando si aprono
+(`src/ui/floating/floatingDialogs.ts`). Agganci: `src/App.svelte` (installazione e tasti),
+`src/core/settings.ts`, `src/ui/SettingsDialog.svelte`.

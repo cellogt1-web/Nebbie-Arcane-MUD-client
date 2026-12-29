@@ -55,6 +55,7 @@
   import { containerNames } from './nebbie/relics/reliquiario';
   import CastEditor from './ui/cast/CastEditor.svelte';
   import Fascia from './ui/fascia/Fascia.svelte';
+  import { inDialog, installFloatingDialogs } from './ui/floating/floatingDialogs';
   import BarraSpellEditor from './ui/fascia/BarraSpellEditor.svelte';
   import { barraName, parseBarra, serializeBarra } from './nebbie/fascia/barraSpell';
   import { parseCastFile, serializeCastFile, STORAGE_NAME as CAST_NAME } from './nebbie/cast/cast';
@@ -347,6 +348,18 @@
     applySettings(settings);
     void session.relics.setFolder(settings.reliquiario);
     await session.vars.loadDefs();
+    // fork: finestre di setup libere (posizioni in finestre.json)
+    if (settings.finestreLibere)
+      installFloatingDialogs({
+        load: async () => {
+          const j = await readData('finestre');
+          return j ? JSON.parse(j) : {};
+        },
+        save: (g) =>
+          writeData('finestre', JSON.stringify(g)).catch((e) =>
+            session.error(`Posizioni delle finestre non salvate: ${errorMessage(e)}`),
+          ),
+      });
     // fork: se la pagina è stata ricaricata, il collegamento di prima è rimasto aperto: chiudilo
     void tauriBackend.disconnect().catch(() => {});
     try {
@@ -551,19 +564,21 @@
 
   // Scrivendo ovunque nella finestra il testo va nella riga di comando.
   function onWindowKeydown(e: KeyboardEvent) {
-    const modal =
-      editorOpen ||
-      automationOpen ||
-      buttonsOpen ||
-      mapZoneOpen ||
-      gearContainers !== undefined ||
-      settingsOpen ||
-      spellsOpen ||
-      scriptsOpen ||
-      varsOpen ||
-      keysOpen ||
-      barraOpen ||
-      relicImportOpen;
+    // fork: con le finestre libere il gioco resta usabile; bloccano solo i tasti premuti dentro
+    const modal = settings.finestreLibere
+      ? inDialog(e.target)
+      : editorOpen ||
+        automationOpen ||
+        buttonsOpen ||
+        mapZoneOpen ||
+        gearContainers !== undefined ||
+        settingsOpen ||
+        spellsOpen ||
+        scriptsOpen ||
+        varsOpen ||
+        keysOpen ||
+        barraOpen ||
+        relicImportOpen;
     // fork: tasti (finestra Tasti…), prima delle scorciatoie dei pulsanti
     const combo = modal ? null : comboOf(e);
     const bind = combo ? activeKeys.get(combo) : undefined;

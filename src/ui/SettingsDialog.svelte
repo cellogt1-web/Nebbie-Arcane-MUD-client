@@ -96,6 +96,10 @@
         ><input type="checkbox" bind:checked={draft.comandiPannello} /> Barre e riga di input nel pannello
         "Comandi" sotto l'Output (largo come l'Output)</label
       >
+      <label class="inline"
+        ><input type="checkbox" bind:checked={draft.finestreLibere} /> Finestre di setup spostabili e
+        ridimensionabili, senza bloccare il gioco (vale dal prossimo avvio)</label
+      >
     </section>
     <section>
       <h3>Avvisi</h3>

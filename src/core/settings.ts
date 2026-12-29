@@ -60,6 +60,8 @@ export interface Settings {
   comandiPannello: boolean;
   /** Fork: comandi armi e assist del DadoMud (cslash…, tira, assib…). */
   armiDadoMud: boolean;
+  /** Fork: finestre di setup spostabili, ridimensionabili e che non bloccano il gioco. */
+  finestreLibere: boolean;
   /** Fork: barra sotto come il DadoMud (combat, barre, dati del pg, incantesimi, tick). */
   fascia: FasciaSettings;
 }
@@ -99,6 +101,7 @@ export function defaultSettings(): Settings {
     reliquiario: '',
     comandiPannello: false,
     armiDadoMud: false,
+    finestreLibere: true,
     fascia: { ...FASCIA_DEFAULT },
   };
 }
@@ -137,6 +140,7 @@ export function parseSettings(json: string | null): Settings {
     reliquiario: typeof d.reliquiario === 'string' ? d.reliquiario.trim() : '',
     comandiPannello: d.comandiPannello === true,
     armiDadoMud: d.armiDadoMud === true,
+    finestreLibere: d.finestreLibere !== false,
     fascia: Object.fromEntries(
       Object.entries(FASCIA_DEFAULT).map(([k, v]) => {
         const x = (d.fascia as Record<string, unknown> | undefined)?.[k];
