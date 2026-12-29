@@ -123,6 +123,10 @@
       <p>Combat · Gruppo · Eventi e suoni · Effetti</p>
     </section>
   </div>
+  <footer>
+    <small>Le spunte valgono e si salvano subito.</small>
+    <button onclick={onclose}>Chiudi</button>
+  </footer>
 </div>
 
 <style>
@@ -205,6 +209,16 @@
   }
   .future p {
     margin: 0;
+    color: var(--text-dim);
+  }
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+  }
+  footer small {
     color: var(--text-dim);
   }
 </style>
